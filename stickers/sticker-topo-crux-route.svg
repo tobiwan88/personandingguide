@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="320" height="380" role="img" aria-label="TRMK Climbing Topo Pitch x PCB Schematic Sticker">
+  <defs>
+    <linearGradient id="topoBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB703"/>
+      <stop offset="35%" stop-color="#FF5D8F"/>
+      <stop offset="70%" stop-color="#00A859"/>
+      <stop offset="100%" stop-color="#0077E6"/>
+    </linearGradient>
+    <filter id="topoShadow" x="-12%" y="-10%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#22182C" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Die-Cut White Rounded Field-Guide Topo Card -->
+  <g filter="url(#topoShadow)">
+    <rect x="20" y="18" width="280" height="344" rx="34" fill="#FFFFFF" stroke="#D8D4DF" stroke-width="1.8"/>
+    <rect x="32" y="30" width="256" height="320" rx="24" fill="#F7F6F2" stroke="url(#topoBorderGrad)" stroke-width="4"/>
+  </g>
+
+  <!-- Top Field-Note Header -->
+  <rect x="48" y="46" width="224" height="30" rx="8" fill="#22182C"/>
+  <text x="160" y="66" text-anchor="middle"
+        font-family="Fira Code, ui-monospace, monospace" font-size="11.5" font-weight="700"
+        fill="#FFB703" letter-spacing="0.8">CRAG TOPO // PCB ROUTE</text>
+
+  <!-- Topographic Elevation Contour Lines -->
+  <g fill="none" stroke="#22182C" stroke-opacity="0.12" stroke-width="1.5">
+    <path d="M 46 250 C 90 230, 110 190, 155 180 C 205 168, 235 205, 274 195"/>
+    <path d="M 46 218 C 88 192, 116 146, 162 138 C 210 130, 240 168, 274 156"/>
+    <path d="M 56 182 C 98 152, 128 106, 168 102 C 206 98, 236 128, 270 122"/>
+    <ellipse cx="168" cy="112" rx="42" ry="18"/>
+    <ellipse cx="168" cy="112" rx="18" ry="7"/>
+  </g>
+
+  <!-- Multipitch Climbing Route drawn as 45-deg PCB Traces! -->
+  <!-- Pitch 1: Approach / Bootloader (Emerald) -->
+  <path d="M 88 262 L 118 232 H 152 L 172 212"
+        fill="none" stroke="#00A859" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pitch 2: Crux Overhang / INT8 Kernel (Coral) -->
+  <path d="M 172 212 V 176 L 138 148 V 126"
+        fill="none" stroke="#FF5D8F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pitch 3: Summit Ridge / Sleep Rail (Cobalt -> Marigold) -->
+  <path d="M 138 126 L 168 106"
+        fill="none" stroke="#0077E6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Belay Stations & Bolt Anchors (PCB Via Pads) -->
+  <g>
+    <!-- Start Pad -->
+    <rect x="79" y="253" width="18" height="18" rx="4" fill="#22182C"/>
+    <circle cx="88" cy="262" r="4" fill="#00A859"/>
+    <text x="104" y="267" font-family="Fira Code, monospace" font-size="10.5" font-weight="600" fill="#554A61">BOOT 0V</text>
+
+    <!-- Pitch 1 Belay -->
+    <circle cx="172" cy="212" r="8" fill="#00A859" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="186" y="216" font-family="Fira Code, monospace" font-size="10.5" font-weight="700" fill="#00A859">P1 · 6b+</text>
+
+    <!-- Pitch 2 Crux Bolt -->
+    <circle cx="138" cy="148" r="8" fill="#FF5D8F" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="124" y="152" text-anchor="end" font-family="Fira Code, monospace" font-size="10.5" font-weight="700" fill="#D9386A">CRUX · INT8</text>
+
+    <!-- Summit Double-Bolt Anchor -->
+    <circle cx="168" cy="106" r="10" fill="#FFB703" stroke="#22182C" stroke-width="3"/>
+    <circle cx="168" cy="106" r="3.5" fill="#FFFFFF"/>
+    <text x="184" y="110" font-family="Fira Code, monospace" font-size="11" font-weight="700" fill="#22182C">2840m</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="52" y1="284" x2="268" y2="284" stroke="#22182C" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Personal Name + Brand Stamp -->
+  <text x="160" y="313" text-anchor="middle"
+        font-family="Sora, system-ui, sans-serif" font-size="24" font-weight="800"
+        fill="#22182C" letter-spacing="-0.4">TOBIAS MEYER</text>
+  <text x="160" y="333" text-anchor="middle"
+        font-family="Fira Code, ui-monospace, monospace" font-size="11.5" font-weight="600"
+        fill="#0077E6" letter-spacing="0.8">TRMK.DE · EMBEDDED × ALPS</text>
+</svg>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TRMK · YouTube Thumbnail Template (1280×720)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      /* Matches the Brand System Board YouTube Thumbnail vivid multi-corner gradient */
+      background:
+        radial-gradient(900px 640px at 12% 18%, #FFB703 0%, rgba(255, 183, 3, 0.85) 32%, transparent 72%),
+        radial-gradient(820px 580px at 88% 12%, #0077E6 0%, rgba(0, 166, 251, 0.72) 38%, transparent 75%),
+        radial-gradient(900px 620px at 86% 92%, #00A859 0%, rgba(0, 168, 89, 0.85) 42%, transparent 78%),
+        radial-gradient(760px 520px at 48% 48%, #FF5D8F 0%, rgba(255, 93, 143, 0.55) 45%, transparent 80%),
+        linear-gradient(125deg, #FFB703 0%, #FF5D8F 48%, #00A859 100%);
+      padding: 40px 52px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Subtle technical grid texture */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(34, 24, 44, 0.12) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(247, 246, 242, 0.95);
+      border: 2px solid rgba(34, 24, 44, 0.16);
+      font-family: 'Fira Code', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: #22182C;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 24px rgba(34, 24, 44, 0.14);
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00A859;
+      box-shadow: 0 0 0 4px rgba(0, 168, 89, 0.22);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(247, 246, 242, 0.96);
+      border: 2px solid rgba(34, 24, 44, 0.16);
+      box-shadow: 0 8px 24px rgba(34, 24, 44, 0.14);
+    }
+
+    .brand-pill img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    /* Center Split Showcase: Left = Hardware SBC/PCB, Right = Spectrogram Window */
+    .stage-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 34px;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    .pcb-wrap {
+      filter: drop-shadow(0 24px 36px rgba(34, 24, 44, 0.34));
+      transform: rotate(-1.2deg);
+    }
+
+    .pcb-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* macOS-style Oscilloscope / Acoustic Spectrogram Window */
+    .spec-window {
+      background: #0D131A;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 26px 48px rgba(18, 12, 26, 0.42);
+      overflow: hidden;
+      transform: rotate(1deg);
+    }
+
+    .window-bar {
+      background: #F2F1EC;
+      height: 36px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(34, 24, 44, 0.12);
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .tl { width: 11px; height: 11px; border-radius: 50%; }
+    .tl.r { background: #FF5F56; }
+    .tl.y { background: #FFBD2E; }
+    .tl.g { background: #27C93F; }
+
+    .win-title {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #554A61;
+    }
+
+    .spec-screen {
+      position: relative;
+      height: 334px;
+      background:
+        radial-gradient(280px 160px at 50% 50%, rgba(0, 230, 118, 0.22), transparent 75%),
+        linear-gradient(180deg, #070B10 0%, #0C1821 50%, #070B10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spec-telemetry {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: rgba(247, 246, 242, 0.78);
+    }
+
+    /* Bold Bottom Title Lockup matching the Brand Board */
+    .headline-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .headline {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 76px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #22182C;
+      text-transform: uppercase;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
+      background: rgba(247, 246, 242, 0.92);
+      padding: 12px 34px;
+      border-radius: 20px;
+      border: 2px solid rgba(34, 24, 44, 0.16);
+      box-shadow: 0 16px 36px rgba(34, 24, 44, 0.2);
+    }
+
+    .headline .plus {
+      color: #0077E6;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid-overlay"></div>
+
+    <div class="top-bar">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        BENCH SPOILER // PCB + SPEC · 2.03 µA
+      </div>
+      <div class="brand-pill">
+        <img src="../trmk-brand-kit/trmk-wordmark-branching-k.svg" alt="TRMK" />
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <!-- Detailed Vector Edge AI Dev Board / SBC -->
+      <div class="pcb-wrap">
+        <svg class="pcb-svg" viewBox="0 0 600 390" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pcbGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#158449"/>
+              <stop offset="55%" stop-color="#0F6B3A"/>
+              <stop offset="100%" stop-color="#0A4F2A"/>
+            </linearGradient>
+            <linearGradient id="metalShield" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E6E9EF"/>
+              <stop offset="50%" stop-color="#B8C0CC"/>
+              <stop offset="100%" stop-color="#8A94A3"/>
+            </linearGradient>
+            <linearGradient id="dieWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFB703"/>
+              <stop offset="50%" stop-color="#00E676"/>
+              <stop offset="100%" stop-color="#00A6FB"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Main PCB Substrate -->
+          <rect x="20" y="24" width="545" height="342" rx="22" fill="url(#pcbGreen)" stroke="#083B1F" stroke-width="4"/>
+
+          <!-- Gold Mounting Holes -->
+          <g fill="#0D131A" stroke="#F4B942" stroke-width="7">
+            <circle cx="52" cy="56" r="11"/>
+            <circle cx="468" cy="56" r="11"/>
+            <circle cx="52" cy="334" r="11"/>
+            <circle cx="468" cy="334" r="11"/>
+          </g>
+
+          <!-- Copper PCB Traces -->
+          <g stroke="#22A861" stroke-width="2.5" fill="none" opacity="0.7">
+            <path d="M 150 195 H 220"/>
+            <path d="M 150 210 H 220"/>
+            <path d="M 150 225 H 220"/>
+            <path d="M 330 195 H 430 L 455 170 H 500"/>
+            <path d="M 330 215 H 425 L 455 245 H 500"/>
+            <path d="M 275 140 V 90 L 310 68"/>
+            <path d="M 295 140 V 95 L 335 68"/>
+            <path d="M 260 265 V 315 L 210 340"/>
+            <path d="M 290 265 V 315 L 350 340"/>
+          </g>
+
+          <!-- 40-Pin GPIO Header (Top) -->
+          <rect x="92" y="38" width="336" height="34" rx="5" fill="#1E1B24"/>
+          <g fill="#FFB703">
+            <circle cx="108" cy="48" r="3.2"/><circle cx="124" cy="48" r="3.2"/><circle cx="140" cy="48" r="3.2"/><circle cx="156" cy="48" r="3.2"/><circle cx="172" cy="48" r="3.2"/><circle cx="188" cy="48" r="3.2"/><circle cx="204" cy="48" r="3.2"/><circle cx="220" cy="48" r="3.2"/><circle cx="236" cy="48" r="3.2"/><circle cx="252" cy="48" r="3.2"/><circle cx="268" cy="48" r="3.2"/><circle cx="284" cy="48" r="3.2"/><circle cx="300" cy="48" r="3.2"/><circle cx="316" cy="48" r="3.2"/><circle cx="332" cy="48" r="3.2"/><circle cx="348" cy="48" r="3.2"/><circle cx="364" cy="48" r="3.2"/><circle cx="380" cy="48" r="3.2"/><circle cx="396" cy="48" r="3.2"/><circle cx="412" cy="48" r="3.2"/>
+            <circle cx="108" cy="62" r="3.2"/><circle cx="124" cy="62" r="3.2"/><circle cx="140" cy="62" r="3.2"/><circle cx="156" cy="62" r="3.2"/><circle cx="172" cy="62" r="3.2"/><circle cx="188" cy="62" r="3.2"/><circle cx="204" cy="62" r="3.2"/><circle cx="220" cy="62" r="3.2"/><circle cx="236" cy="62" r="3.2"/><circle cx="252" cy="62" r="3.2"/><circle cx="268" cy="62" r="3.2"/><circle cx="284" cy="62" r="3.2"/><circle cx="300" cy="62" r="3.2"/><circle cx="316" cy="62" r="3.2"/><circle cx="332" cy="62" r="3.2"/><circle cx="348" cy="62" r="3.2"/><circle cx="364" cy="62" r="3.2"/><circle cx="380" cy="62" r="3.2"/><circle cx="396" cy="62" r="3.2"/><circle cx="412" cy="62" r="3.2"/>
+          </g>
+
+          <!-- RF Wireless Shield Can (Left) -->
+          <rect x="54" y="102" width="96" height="114" rx="8" fill="url(#metalShield)" stroke="#6C7582" stroke-width="2"/>
+          <text x="102" y="164" text-anchor="middle" font-family="Fira Code, monospace" font-size="12" font-weight="700" fill="#3B424C">BLE 5.4</text>
+
+          <!-- Central Edge AI NPU / SoC Package -->
+          <g>
+            <!-- QFN Gold Pins -->
+            <g fill="#F4B942">
+              <rect x="234" y="132" width="6" height="12" rx="1"/><rect x="248" y="132" width="6" height="12" rx="1"/><rect x="262" y="132" width="6" height="12" rx="1"/><rect x="276" y="132" width="6" height="12" rx="1"/><rect x="290" y="132" width="6" height="12" rx="1"/><rect x="304" y="132" width="6" height="12" rx="1"/>
+              <rect x="234" y="260" width="6" height="12" rx="1"/><rect x="248" y="260" width="6" height="12" rx="1"/><rect x="262" y="260" width="6" height="12" rx="1"/><rect x="276" y="260" width="6" height="12" rx="1"/><rect x="290" y="260" width="6" height="12" rx="1"/><rect x="304" y="260" width="6" height="12" rx="1"/>
+              <rect x="208" y="158" width="12" height="6" rx="1"/><rect x="208" y="172" width="12" height="6" rx="1"/><rect x="208" y="186" width="12" height="6" rx="1"/><rect x="208" y="200" width="12" height="6" rx="1"/><rect x="208" y="214" width="12" height="6" rx="1"/><rect x="208" y="228" width="12" height="6" rx="1"/>
+              <rect x="328" y="158" width="12" height="6" rx="1"/><rect x="328" y="172" width="12" height="6" rx="1"/><rect x="328" y="186" width="12" height="6" rx="1"/><rect x="328" y="200" width="12" height="6" rx="1"/><rect x="328" y="214" width="12" height="6" rx="1"/><rect x="328" y="228" width="12" height="6" rx="1"/>
+            </g>
+            <rect x="218" y="142" width="112" height="120" rx="14" fill="#22182C" stroke="#3D2D4F" stroke-width="2"/>
+            <circle cx="232" cy="156" r="3.5" fill="#FFB703"/>
+            <path d="M 236 196 H 248 L 256 174 L 266 218 L 276 168 L 286 222 L 296 180 L 304 196 H 314"
+                  fill="none" stroke="url(#dieWave)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="274" y="246" text-anchor="middle" font-family="Fira Code, monospace" font-size="11" font-weight="600" fill="#F7F6F2">TRMK-NPU</text>
+          </g>
+
+          <!-- LPDDR / Flash Chip -->
+          <rect x="366" y="152" width="58" height="94" rx="6" fill="#1C1924" stroke="#352F42" stroke-width="1.5"/>
+          <text x="395" y="203" text-anchor="middle" font-family="Fira Code, monospace" font-size="10" fill="#A99FB8">SRAM</text>
+
+          <!-- Right-edge I/O Ports (Ethernet + Dual USB-A Stack) -->
+          <rect x="488" y="78" width="92" height="78" rx="6" fill="url(#metalShield)" stroke="#5E6673" stroke-width="2"/>
+          <rect x="498" y="176" width="82" height="68" rx="5" fill="url(#metalShield)" stroke="#5E6673" stroke-width="2"/>
+          <rect x="498" y="258" width="82" height="68" rx="5" fill="url(#metalShield)" stroke="#5E6673" stroke-width="2"/>
+
+          <!-- Bottom USB-C + Micro-HDMI + MEMS Mic -->
+          <rect x="76" y="328" width="58" height="44" rx="6" fill="url(#metalShield)" stroke="#5E6673" stroke-width="2"/>
+          <rect x="166" y="334" width="42" height="36" rx="5" fill="url(#metalShield)" stroke="#5E6673" stroke-width="2"/>
+          <rect x="242" y="334" width="42" height="36" rx="5" fill="url(#metalShield)" stroke="#5E6673" stroke-width="2"/>
+
+          <!-- Glowing Status LEDs -->
+          <circle cx="72" cy="256" r="6" fill="#00E676"/>
+          <circle cx="72" cy="256" r="12" fill="#00E676" opacity="0.32"/>
+          <circle cx="72" cy="280" r="6" fill="#FFB703"/>
+          <circle cx="72" cy="280" r="12" fill="#FFB703" opacity="0.32"/>
+
+          <!-- Silkscreen Label -->
+          <text x="100" y="308" font-family="Fira Code, monospace" font-size="12" font-weight="600" fill="#D5F5E3" opacity="0.9">REV 2.4 · 1.8V RAIL</text>
+        </svg>
+      </div>
+
+      <!-- Acoustic Spectrogram / Power Waveform Window -->
+      <div class="spec-window">
+        <div class="window-bar">
+          <div class="traffic-lights">
+            <span class="tl r"></span>
+            <span class="tl y"></span>
+            <span class="tl g"></span>
+          </div>
+          <div class="win-title">acoustic-dsp-capture · 16 kHz · INT8</div>
+          <div style="width: 36px;"></div>
+        </div>
+        <div class="spec-screen">
+          <svg viewBox="0 0 520 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="specGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#00A6FB" stop-opacity="0.2"/>
+                <stop offset="28%" stop-color="#00E676" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#FFEE58" stop-opacity="1"/>
+                <stop offset="72%" stop-color="#00E676" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#00A6FB" stop-opacity="0.2"/>
+              </linearGradient>
+              <filter id="glowBlur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="5" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Subtle Oscilloscope Grid -->
+            <g stroke="rgba(0, 166, 251, 0.14)" stroke-width="1">
+              <line x1="0" y1="60" x2="520" y2="60"/>
+              <line x1="0" y1="150" x2="520" y2="150"/>
+              <line x1="0" y1="240" x2="520" y2="240"/>
+              <line x1="104" y1="0" x2="104" y2="300"/>
+              <line x1="208" y1="0" x2="208" y2="300"/>
+              <line x1="312" y1="0" x2="312" y2="300"/>
+              <line x1="416" y1="0" x2="416" y2="300"/>
+            </g>
+
+            <!-- Dense Acoustic Spectrogram Energy Envelope -->
+            <g fill="url(#specGlow)" filter="url(#glowBlur)">
+              <rect x="18" y="136" width="6" height="28" rx="3"/>
+              <rect x="30" y="120" width="6" height="60" rx="3"/>
+              <rect x="42" y="96" width="6" height="108" rx="3"/>
+              <rect x="54" y="74" width="6" height="152" rx="3"/>
+              <rect x="66" y="110" width="6" height="80" rx="3"/>
+              <rect x="78" y="128" width="6" height="44" rx="3"/>
+              <rect x="90" y="88" width="6" height="124" rx="3"/>
+              <rect x="102" y="54" width="6" height="192" rx="3"/>
+              <rect x="114" y="96" width="6" height="108" rx="3"/>
+              <rect x="126" y="118" width="6" height="64" rx="3"/>
+              <rect x="138" y="132" width="6" height="36" rx="3"/>
+              <rect x="150" y="102" width="6" height="96" rx="3"/>
+              <rect x="162" y="42" width="6" height="216" rx="3"/>
+              <rect x="174" y="24" width="6" height="252" rx="3"/>
+              <rect x="186" y="50" width="6" height="200" rx="3"/>
+              <rect x="198" y="82" width="6" height="136" rx="3"/>
+              <rect x="210" y="62" width="6" height="176" rx="3"/>
+              <rect x="222" y="34" width="6" height="232" rx="3"/>
+              <rect x="234" y="70" width="6" height="160" rx="3"/>
+              <rect x="246" y="94" width="6" height="112" rx="3"/>
+              <rect x="258" y="76" width="6" height="148" rx="3"/>
+              <rect x="270" y="48" width="6" height="204" rx="3"/>
+              <rect x="282" y="64" width="6" height="172" rx="3"/>
+              <rect x="294" y="88" width="6" height="124" rx="3"/>
+              <rect x="306" y="108" width="6" height="84" rx="3"/>
+              <rect x="318" y="74" width="6" height="152" rx="3"/>
+              <rect x="330" y="46" width="6" height="208" rx="3"/>
+              <rect x="342" y="68" width="6" height="164" rx="3"/>
+              <rect x="354" y="98" width="6" height="104" rx="3"/>
+              <rect x="366" y="116" width="6" height="68" rx="3"/>
+              <rect x="378" y="86" width="6" height="128" rx="3"/>
+              <rect x="390" y="104" width="6" height="92" rx="3"/>
+              <rect x="402" y="122" width="6" height="56" rx="3"/>
+              <rect x="414" y="130" width="6" height="40" rx="3"/>
+              <rect x="426" y="114" width="6" height="72" rx="3"/>
+              <rect x="438" y="128" width="6" height="44" rx="3"/>
+              <rect x="450" y="136" width="6" height="28" rx="3"/>
+              <rect x="462" y="141" width="6" height="18" rx="3"/>
+              <rect x="474" y="144" width="6" height="12" rx="3"/>
+              <rect x="486" y="146" width="6" height="8" rx="3"/>
+            </g>
+          </svg>
+          <div class="spec-telemetry">
+            <span style="color: #FFEE58;">SNR +34.2 dB</span>
+            <span style="color: #00E676;">INFERENCE: 1.8 ms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="headline-wrap">
+      <div class="headline">EDGE AI <span class="plus">+</span> HARDWARE</div>
+    </div>
+  </div>
+</body>
+</html>

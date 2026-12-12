@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRMK · Brand &amp; Visual Identity Guide (Embedded × AI)</title>
+  <meta name="description" content="Visual storytelling, color system, typography, SVG marks, and cross-channel rules for TRMK — constraint-native embedded systems &amp; AI engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Core Palette — Alpine Signal Pop (60 / 30 / 10 + Signal Triadic) */
+      --trmk-bg: #F7F6F2;
+      --trmk-surface: #FFFFFF;
+      --trmk-ink: #22182C;
+      --trmk-muted: #554A61;
+      --trmk-border: rgba(34, 24, 44, 0.12);
+
+      --trmk-yellow: #FFB703;
+      --trmk-blue: #0077E6;
+      --trmk-green: #00A859;
+      --trmk-coral: #FF5D8F;
+      --trmk-sky: #00A6FB;
+
+      --trmk-gradient: linear-gradient(120deg, #FFB703 0%, #FF5D8F 52%, #00A6FB 100%);
+      --trmk-gradient-soft: linear-gradient(120deg, rgba(255,183,3,0.16) 0%, rgba(255,93,143,0.14) 52%, rgba(0,166,251,0.16) 100%);
+
+      /* Typography */
+      --font-display: 'Sora', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-card: 18px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--trmk-bg);
+      color: var(--trmk-ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+      font-variant-ligatures: contextual;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 246, 242, 0.88);
+      border-bottom: 1px solid var(--trmk-border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--trmk-ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-link svg {
+      height: 30px;
+      width: auto;
+    }
+
+    .pill-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--trmk-gradient-soft);
+      border: 1px solid var(--trmk-border);
+      color: var(--trmk-ink);
+    }
+
+    nav.nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav.nav-links a {
+      color: var(--trmk-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--trmk-ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--trmk-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 14px 0 18px;
+    }
+
+    .gradient-text {
+      background: var(--trmk-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--trmk-muted);
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+
+    .ribbon-bar {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--trmk-gradient);
+      margin-top: 28px;
+    }
+
+    .hero-emblem-card {
+      background: var(--trmk-surface);
+      border: 1px solid var(--trmk-border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(34, 24, 44, 0.05);
+    }
+
+    .hero-emblem-card svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--trmk-border);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--trmk-blue);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      letter-spacing: -0.02em;
+      margin: 6px 0 12px;
+    }
+
+    .section-sub {
+      color: var(--trmk-muted);
+      max-width: 62ch;
+      margin: 0 0 28px;
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+    }
+
+    .swatch {
+      background: var(--trmk-surface);
+      border: 1px solid var(--trmk-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .swatch-chip {
+      height: 92px;
+      width: 100%;
+    }
+
+    .swatch-meta {
+      padding: 12px 14px;
+    }
+
+    .swatch-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--trmk-muted);
+      margin-top: 2px;
+    }
+
+    .swatch-role {
+      font-size: 12.5px;
+      color: var(--trmk-muted);
+      margin-top: 6px;
+    }
+
+    /* Typography Showcase */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .type-card {
+      background: var(--trmk-surface);
+      border: 1px solid var(--trmk-border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .sample-sora {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 10px 0;
+    }
+
+    .sample-mono {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: var(--trmk-bg);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--trmk-border);
+      margin: 12px 0;
+    }
+
+    /* Marks & Stickers */
+    .marks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .mark-box {
+      background: var(--trmk-surface);
+      border: 1px solid var(--trmk-border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mark-preview {
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--trmk-bg);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mark-preview svg {
+      max-width: 100%;
+      max-height: 110px;
+      width: auto;
+      height: auto;
+    }
+
+    /* Channel Mockup Previews */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .yt-thumb {
+      border-radius: 16px;
+      padding: 20px;
+      background: var(--trmk-gradient);
+      color: var(--trmk-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+      border: 1px solid rgba(34, 24, 44, 0.14);
+    }
+
+    .yt-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bench-chip {
+      background: rgba(247, 246, 242, 0.92);
+      color: var(--trmk-ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 24, 44, 0.16);
+    }
+
+    .yt-headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: rgba(247, 246, 242, 0.94);
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: 24px;
+    }
+
+    .slide-mock {
+      background: var(--trmk-bg);
+      border: 1px solid var(--trmk-border);
+      border-radius: 16px;
+      padding: 22px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      margin: 8px 0;
+    }
+
+    /* CSS Token Snippet */
+    pre.token-code {
+      background: var(--trmk-ink);
+      color: #F7F6F2;
+      padding: 20px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding: 36px 0 56px;
+      color: var(--trmk-muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="#">
+        <svg viewBox="0 0 640 160" aria-label="TRMK">
+          <path fill="#22182C" d="M 24 28 H 136 V 54 H 94 V 132 H 66 V 54 H 24 Z"/>
+          <path fill="#22182C" d="M 156 28 H 222 C 246 28 260 41 260 61 C 260 76 251 86 236 90 L 264 132 H 231 L 207 94 H 184 V 132 H 156 Z M 184 52 V 72 H 217 C 227 72 232 68 232 62 C 232 56 227 52 217 52 Z"/>
+          <path fill="#22182C" d="M 284 28 H 318 L 352 88 L 386 28 H 420 V 132 H 393 V 73 L 361 126 H 343 L 311 73 V 132 H 284 Z"/>
+          <path fill="#22182C" d="M 446 28 H 474 V 132 H 446 Z M 474 72 L 512 42 L 528 60 L 492 80 Z M 474 88 L 492 80 L 528 100 L 512 118 Z"/>
+          <path stroke="#FFB703" stroke-width="5" stroke-linecap="round" fill="none" d="M 520 51 L 552 30 H 584"/>
+          <circle cx="592" cy="30" r="10" fill="#FFB703"/>
+          <path stroke="#00A859" stroke-width="5" stroke-linecap="round" fill="none" d="M 510 80 H 584"/>
+          <circle cx="592" cy="80" r="10" fill="#00A859"/>
+          <path stroke="#0077E6" stroke-width="5" stroke-linecap="round" fill="none" d="M 520 109 L 552 130 H 584"/>
+          <circle cx="592" cy="130" r="10" fill="#0077E6"/>
+        </svg>
+        <span class="pill-tag">EMBEDDED × AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Brand guide sections">
+        <a href="#palette">Palette</a>
+        <a href="#typography">Typography</a>
+        <a href="#marks">SVG Marks</a>
+        <a href="#channels">YouTube &amp; Slides</a>
+        <a href="#tokens">CSS Tokens</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag">TRMK BRAND IDENTITY · V1.0</span>
+          <h1>Constraint-Native Engineering, <span class="gradient-text">Bright &amp; Alive.</span></h1>
+          <p class="lead">
+            Built for <strong>TRMK</strong> (Tobias R.M.K. Meyer): pairing ultra-low-power hardware and real-world constraints with modern AI workflows, product thinking, YouTube storytelling, and technical authority — without monochrome gloom or generic AI clichés.
+          </p>
+          <div class="pill-tag">Clean surface + honest bench spoilers</div>
+          <div class="ribbon-bar" aria-hidden="true"></div>
+        </div>
+        <div class="hero-emblem-card">
+          <svg viewBox="0 0 360 200" aria-label="BGA Matrix to Spectrogram">
+            <defs>
+              <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFB703"/>
+                <stop offset="50%" stop-color="#FF5D8F"/>
+                <stop offset="100%" stop-color="#00A6FB"/>
+              </linearGradient>
+            </defs>
+            <g fill="#FFB703">
+              <circle cx="36" cy="36" r="10"/><circle cx="36" cy="68" r="10"/><circle cx="36" cy="100" r="10"/><circle cx="36" cy="132" r="10"/><circle cx="36" cy="164" r="10"/>
+            </g>
+            <g fill="#00A859">
+              <circle cx="76" cy="36" r="10"/><circle cx="76" cy="68" r="10"/><circle cx="76" cy="100" r="10"/><circle cx="76" cy="132" r="10"/><circle cx="76" cy="164" r="10"/>
+            </g>
+            <g fill="#0077E6">
+              <circle cx="116" cy="36" r="10"/><circle cx="116" cy="68" r="10"/><circle cx="116" cy="100" r="10"/><circle cx="116" cy="132" r="10"/><circle cx="116" cy="164" r="10"/>
+            </g>
+            <g stroke="#22182C" stroke-opacity="0.2" stroke-width="2" fill="none">
+              <path d="M 126 36 C 155 36, 155 86, 182 86"/>
+              <path d="M 126 68 C 155 68, 155 93, 182 93"/>
+              <path d="M 126 100 H 182"/>
+              <path d="M 126 132 C 155 132, 155 107, 182 107"/>
+              <path d="M 126 164 C 155 164, 155 114, 182 114"/>
+            </g>
+            <g fill="url(#heroGrad)">
+              <rect x="184" y="84" width="6" height="32" rx="3"/>
+              <rect x="196" y="72" width="6" height="56" rx="3"/>
+              <rect x="208" y="56" width="6" height="88" rx="3"/>
+              <rect x="220" y="78" width="6" height="44" rx="3"/>
+              <rect x="232" y="42" width="6" height="116" rx="3"/>
+              <rect x="244" y="64" width="6" height="72" rx="3"/>
+              <rect x="256" y="30" width="6" height="140" rx="3"/>
+              <rect x="268" y="54" width="6" height="92" rx="3"/>
+              <rect x="280" y="70" width="6" height="60" rx="3"/>
+              <rect x="292" y="48" width="6" height="104" rx="3"/>
+              <rect x="304" y="68" width="6" height="64" rx="3"/>
+              <rect x="316" y="82" width="6" height="36" rx="3"/>
+              <rect x="328" y="90" width="6" height="20" rx="3"/>
+              <rect x="340" y="95" width="6" height="10" rx="3"/>
+            </g>
+          </svg>
+          <div class="mono" style="font-size: 12px; color: var(--trmk-muted); margin-top: 8px;">
+            BGA Footprint -&gt; Acoustic Spectrogram
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="palette">
+      <div class="container">
+        <div class="section-kicker">01 · Color Theory &amp; Palette</div>
+        <h2>Alpine Signal Pop (60 / 30 / 10 + Gradient)</h2>
+        <p class="section-sub">
+          Warm-cold contrast and high-chroma accents balanced on a sunlit off-white canvas with deep plum-charcoal ink instead of harsh pure black.
+        </p>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#F7F6F2; border-bottom:1px solid var(--trmk-border);"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Sunlit Canvas</div>
+              <div class="swatch-hex">#F7F6F2</div>
+              <div class="swatch-role">60% base, bright slides &amp; pages</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#22182C;"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Plum-Charcoal Ink</div>
+              <div class="swatch-hex">#22182C</div>
+              <div class="swatch-role">30% primary type &amp; wordmark stem</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#FFB703;"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Marigold Solar</div>
+              <div class="swatch-hex">#FFB703</div>
+              <div class="swatch-role">Power budgets, energy, warm signal</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#00A859;"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Botanical Emerald</div>
+              <div class="swatch-hex">#00A859</div>
+              <div class="swatch-role">Bioacoustics, field, active states</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#0077E6;"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Cobalt Sky</div>
+              <div class="swatch-hex">#0077E6</div>
+              <div class="swatch-role">AI agents, code, links, cool signal</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:var(--trmk-gradient);"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Elevation Ribbon</div>
+              <div class="swatch-hex">#FFB703 -&gt; #FF5D8F -&gt; #00A6FB</div>
+              <div class="swatch-role">YouTube backdrops, motion &amp; energy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="typography">
+      <div class="container">
+        <div class="section-kicker">02 · Typography (Variant 6E Stack)</div>
+        <h2>Sora + Fira Code</h2>
+        <p class="section-sub">
+          Sora brings clean, rhythmic screen presence for headlines and marks; Fira Code delivers unmistakable technical clarity for telemetry, specs, and ligatures.
+        </p>
+        <div class="type-grid">
+          <div class="type-card">
+            <div class="mono" style="font-size: 12px; color: var(--trmk-muted);">DISPLAY &amp; HEADLINES · SORA 800</div>
+            <div class="sample-sora">Limits Are Where Creative Solutions Start</div>
+            <p style="margin: 8px 0 0; font-size: 14px; color: var(--trmk-muted);">
+              Tight tracking (-0.02em), crisp line height (1.1), paired with Inter/Sora for readable body copy.
+            </p>
+          </div>
+          <div class="type-card">
+            <div class="mono" style="font-size: 12px; color: var(--trmk-muted);">TELEMETRY &amp; CODE · FIRA CODE</div>
+            <div class="sample-mono">
+              sleep_ua = 1.5 // 2.03 uA avg<br/>
+              0x00FF -&gt; SPEC_SIGNAL_READY<br/>
+              green_ci != measures_watts
+            </div>
+            <p style="margin: 8px 0 0; font-size: 14px; color: var(--trmk-muted);">
+              Use for power numbers, frequencies, slide step tags, and terminal/bench callouts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marks">
+      <div class="container">
+        <div class="section-kicker">03 · Visual Marks &amp; Stickers</div>
+        <h2>Embedded × AI Vector Assets</h2>
+        <p class="section-sub">
+          Standalone vector marks exported in <code>trmk_assets/</code> for YouTube corner bugs, slide headers, stickers, and web components.
+        </p>
+        <div class="marks-grid">
+          <div class="mark-box">
+            <div class="mark-preview">
+              <svg viewBox="0 0 640 160" aria-label="Branching K TRMK Wordmark">
+                <path fill="#22182C" d="M 24 28 H 136 V 54 H 94 V 132 H 66 V 54 H 24 Z"/>
+                <path fill="#22182C" d="M 156 28 H 222 C 246 28 260 41 260 61 C 260 76 251 86 236 90 L 264 132 H 231 L 207 94 H 184 V 132 H 156 Z M 184 52 V 72 H 217 C 227 72 232 68 232 62 C 232 56 227 52 217 52 Z"/>
+                <path fill="#22182C" d="M 284 28 H 318 L 352 88 L 386 28 H 420 V 132 H 393 V 73 L 361 126 H 343 L 311 73 V 132 H 284 Z"/>
+                <path fill="#22182C" d="M 446 28 H 474 V 132 H 446 Z M 474 72 L 512 42 L 528 60 L 492 80 Z M 474 88 L 492 80 L 528 100 L 512 118 Z"/>
+                <path stroke="#FFB703" stroke-width="5" stroke-linecap="round" fill="none" d="M 520 51 L 552 30 H 584"/>
+                <circle cx="592" cy="30" r="10" fill="#FFB703"/>
+                <path stroke="#00A859" stroke-width="5" stroke-linecap="round" fill="none" d="M 510 80 H 584"/>
+                <circle cx="592" cy="80" r="10" fill="#00A859"/>
+                <path stroke="#0077E6" stroke-width="5" stroke-linecap="round" fill="none" d="M 520 109 L 552 130 H 584"/>
+                <circle cx="592" cy="130" r="10" fill="#0077E6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="mono" style="font-size: 12px; font-weight: 600;">trmk-wordmark-branching-k.svg</div>
+              <div style="font-size: 13.5px; color: var(--trmk-muted); margin-top: 4px;">
+                Branching K nodes represent hardware, field signals, and AI layers.
+              </div>
+            </div>
+          </div>
+
+          <div class="mark-box">
+            <div class="mark-preview">
+              <svg viewBox="0 0 360 200" aria-label="BGA to Spectrogram Emblem">
+                <defs>
+                  <linearGradient id="mSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FFB703"/>
+                    <stop offset="50%" stop-color="#FF5D8F"/>
+                    <stop offset="100%" stop-color="#00A6FB"/>
+                  </linearGradient>
+                </defs>
+                <g fill="#FFB703"><circle cx="36" cy="36" r="10"/><circle cx="36" cy="68" r="10"/><circle cx="36" cy="100" r="10"/><circle cx="36" cy="132" r="10"/><circle cx="36" cy="164" r="10"/></g>
+                <g fill="#00A859"><circle cx="76" cy="36" r="10"/><circle cx="76" cy="68" r="10"/><circle cx="76" cy="100" r="10"/><circle cx="76" cy="132" r="10"/><circle cx="76" cy="164" r="10"/></g>
+                <g fill="#0077E6"><circle cx="116" cy="36" r="10"/><circle cx="116" cy="68" r="10"/><circle cx="116" cy="100" r="10"/><circle cx="116" cy="132" r="10"/><circle cx="116" cy="164" r="10"/></g>
+                <g fill="url(#mSpec)">
+                  <rect x="184" y="84" width="6" height="32" rx="3"/><rect x="196" y="72" width="6" height="56" rx="3"/><rect x="208" y="56" width="6" height="88" rx="3"/><rect x="220" y="78" width="6" height="44" rx="3"/><rect x="232" y="42" width="6" height="116" rx="3"/><rect x="244" y="64" width="6" height="72" rx="3"/><rect x="256" y="30" width="6" height="140" rx="3"/><rect x="268" y="54" width="6" height="92" rx="3"/><rect x="280" y="70" width="6" height="60" rx="3"/><rect x="292" y="48" width="6" height="104" rx="3"/><rect x="304" y="68" width="6" height="64" rx="3"/><rect x="316" y="82" width="6" height="36" rx="3"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="mono" style="font-size: 12px; font-weight: 600;">trmk-bga-spectrogram-emblem.svg</div>
+              <div style="font-size: 13.5px; color: var(--trmk-muted); margin-top: 4px;">
+                Microchip pin matrix flowing into an audio/signal spectrogram.
+              </div>
+            </div>
+          </div>
+
+          <div class="mark-box">
+            <div class="mark-preview">
+              <svg viewBox="0 0 200 200" aria-label="Chip Waveform Icon">
+                <defs>
+                  <linearGradient id="cWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FFB703"/>
+                    <stop offset="50%" stop-color="#00A859"/>
+                    <stop offset="100%" stop-color="#0077E6"/>
+                  </linearGradient>
+                </defs>
+                <g fill="#22182C">
+                  <rect x="52" y="14" width="10" height="22" rx="3"/><rect x="78" y="14" width="10" height="22" rx="3"/><rect x="112" y="14" width="10" height="22" rx="3"/><rect x="138" y="14" width="10" height="22" rx="3"/>
+                  <rect x="52" y="164" width="10" height="22" rx="3"/><rect x="78" y="164" width="10" height="22" rx="3"/><rect x="112" y="164" width="10" height="22" rx="3"/><rect x="138" y="164" width="10" height="22" rx="3"/>
+                  <rect x="14" y="52" width="22" height="10" rx="3"/><rect x="14" y="78" width="22" height="10" rx="3"/><rect x="14" y="112" width="22" height="10" rx="3"/><rect x="14" y="138" width="22" height="10" rx="3"/>
+                  <rect x="164" y="52" width="22" height="10" rx="3"/><rect x="164" y="78" width="22" height="10" rx="3"/><rect x="164" y="112" width="22" height="10" rx="3"/><rect x="164" y="138" width="22" height="10" rx="3"/>
+                </g>
+                <rect x="34" y="34" width="132" height="132" rx="24" fill="#22182C"/>
+                <rect x="48" y="48" width="104" height="104" rx="14" fill="#2F233B"/>
+                <path d="M 56 100 H 68 L 76 74 L 88 128 L 100 58 L 112 134 L 124 78 L 132 100 H 144"
+                      fill="none" stroke="url(#cWave)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="mono" style="font-size: 12px; font-weight: 600;">trmk-chip-waveform-icon.svg</div>
+              <div style="font-size: 13.5px; color: var(--trmk-muted); margin-top: 4px;">
+                Silicon IC die housing a live signal waveform; ideal for stickers &amp; icons.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels">
+      <div class="container">
+        <div class="section-kicker">04 · Channel Application &amp; trmk.de Structure</div>
+        <h2>YouTube, Talks &amp; Crawler-Friendly Site</h2>
+        <p class="section-sub">
+          Keep <code>trmk.de</code> interactive on the front panel while splitting deep technical logs, talks, and personal field notes into clean crawlable routes.
+        </p>
+        <div class="channel-grid">
+          <div class="yt-thumb">
+            <div class="yt-badges">
+              <span class="bench-chip">BENCH SPOILER // PCB + SPEC</span>
+              <span class="bench-chip">TRMK</span>
+            </div>
+            <div class="yt-headline">EDGE AI + HARDWARE</div>
+          </div>
+
+          <div class="slide-mock">
+            <div>
+              <span class="pill-tag">02 · MEASUREMENT</span>
+              <div class="slide-title">Green CI Does Not Measure Watts</div>
+              <p style="margin: 6px 0 0; font-size: 14px; color: var(--trmk-muted);">
+                Pairing agentic coding loops with real power-meter runs on hardware.
+              </p>
+            </div>
+            <div class="mono" style="font-size: 12px; color: var(--trmk-green);">
+              TRMK · EMBEDDED × AI
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokens">
+      <div class="container">
+        <div class="section-kicker">05 · Starter Design Tokens</div>
+        <h2>Drop-In CSS Variables</h2>
+        <pre class="token-code">:root {
+  --trmk-bg: #F7F6F2;
+  --trmk-surface: #FFFFFF;
+  --trmk-ink: #22182C;
+  --trmk-muted: #554A61;
+  --trmk-yellow: #FFB703;
+  --trmk-green: #00A859;
+  --trmk-blue: #0077E6;
+  --trmk-coral: #FF5D8F;
+  --trmk-sky: #00A6FB;
+  --trmk-gradient: linear-gradient(120deg, #FFB703 0%, #FF5D8F 52%, #00A6FB 100%);
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      TRMK Brand Identity Starter · Suggested routes: <code>/</code>, <code>/writing</code>, <code>/talks</code>, <code>/projects</code>, <code>/field</code>.
+    </div>
+  </footer>
+</body>
+</html>

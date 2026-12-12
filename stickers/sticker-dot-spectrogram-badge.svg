@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="TRMK Circular Dot-Spectrogram Badge Sticker">
+  <defs>
+    <linearGradient id="badgeSpecGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB703"/>
+      <stop offset="35%" stop-color="#FF5D8F"/>
+      <stop offset="68%" stop-color="#00A859"/>
+      <stop offset="100%" stop-color="#0077E6"/>
+    </linearGradient>
+    <filter id="badgeShadow" x="-14%" y="-14%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#22182C" flood-opacity="0.18"/>
+    </filter>
+    <!-- Top & bottom curved text arcs -->
+    <path id="topArc" d="M 56,140 A 84,84 0 1,1 224,140"/>
+    <path id="bottomArc" d="M 40,140 A 100,100 0 0,0 240,140"/>
+  </defs>
+
+  <g filter="url(#badgeShadow)">
+    <circle cx="140" cy="140" r="118" fill="#FFFFFF" stroke="#D8D4DF" stroke-width="1.5"/>
+    <circle cx="140" cy="140" r="108" fill="#FAF9F6" stroke="#22182C" stroke-opacity="0.08" stroke-width="1"/>
+  </g>
+
+  <!-- Curved Top Wordmark Label -->
+  <text font-family="Sora, system-ui, sans-serif" font-size="22" font-weight="800" fill="#22182C" letter-spacing="2.5">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">TRMK</textPath>
+  </text>
+
+  <!-- Curved Bottom Technical Label -->
+  <text font-family="Fira Code, ui-monospace, monospace" font-size="14.5" font-weight="600" fill="#554A61" letter-spacing="0.8">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">dot-spectrogram</textPath>
+  </text>
+
+  <!-- Center Parametric Dot-Spectrogram Diamond Burst -->
+  <g fill="url(#badgeSpecGrad)">
+    <!-- Col -6 -->
+    <circle cx="68" cy="140" r="3.5"/>
+    <!-- Col -5 -->
+    <circle cx="80" cy="132" r="3.8"/><circle cx="80" cy="148" r="3.8"/>
+    <!-- Col -4 -->
+    <circle cx="92" cy="122" r="4"/><circle cx="92" cy="140" r="4.2"/><circle cx="92" cy="158" r="4"/>
+    <!-- Col -3 -->
+    <circle cx="104" cy="112" r="4.2"/><circle cx="104" cy="130" r="4.5"/><circle cx="104" cy="150" r="4.5"/><circle cx="104" cy="168" r="4.2"/>
+    <!-- Col -2 -->
+    <circle cx="116" cy="100" r="4.2"/><circle cx="116" cy="120" r="4.6"/><circle cx="116" cy="140" r="5"/><circle cx="116" cy="160" r="4.6"/><circle cx="116" cy="180" r="4.2"/>
+    <!-- Col -1 -->
+    <circle cx="128" cy="90" r="4"/><circle cx="128" cy="110" r="4.5"/><circle cx="128" cy="130" r="5"/><circle cx="128" cy="150" r="5"/><circle cx="128" cy="170" r="4.5"/><circle cx="128" cy="190" r="4"/>
+    <!-- Center Col 0 -->
+    <circle cx="140" cy="82" r="4"/><circle cx="140" cy="102" r="4.6"/><circle cx="140" cy="122" r="5"/><circle cx="140" cy="140" r="5.4"/><circle cx="140" cy="158" r="5"/><circle cx="140" cy="178" r="4.6"/><circle cx="140" cy="198" r="4"/>
+    <!-- Col +1 -->
+    <circle cx="152" cy="90" r="4"/><circle cx="152" cy="110" r="4.5"/><circle cx="152" cy="130" r="5"/><circle cx="152" cy="150" r="5"/><circle cx="152" cy="170" r="4.5"/><circle cx="152" cy="190" r="4"/>
+    <!-- Col +2 -->
+    <circle cx="164" cy="100" r="4.2"/><circle cx="164" cy="120" r="4.6"/><circle cx="164" cy="140" r="5"/><circle cx="164" cy="160" r="4.6"/><circle cx="164" cy="180" r="4.2"/>
+    <!-- Col +3 -->
+    <circle cx="176" cy="112" r="4.2"/><circle cx="176" cy="130" r="4.5"/><circle cx="176" cy="150" r="4.5"/><circle cx="176" cy="168" r="4.2"/>
+    <!-- Col +4 -->
+    <circle cx="188" cy="122" r="4"/><circle cx="188" cy="140" r="4.2"/><circle cx="188" cy="158" r="4"/>
+    <!-- Col +5 -->
+    <circle cx="200" cy="132" r="3.8"/><circle cx="200" cy="148" r="3.8"/>
+    <!-- Col +6 -->
+    <circle cx="212" cy="140" r="3.5"/>
+  </g>
+</svg>

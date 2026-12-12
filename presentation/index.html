@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRMK · Interactive Conference Deck &amp; Virtual Stage (16:9)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./trmk-deck.css" />
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage">
+      <div class="stage-ambient"></div>
+      <div class="stage-dotgrid"></div>
+
+      <!-- Persistent Technical Frame Fiducials (Matches Brand Board Conference Slide) -->
+      <div class="stage-chrome">
+        <div class="chrome-top-left">
+          <span class="live-dot"></span>
+          <span id="chromeSection">01 // ARCHITECTURE</span>
+        </div>
+        <div class="chrome-top-right">
+          <span>ALPINE SIGNAL POP</span>
+          <span>·</span>
+          <span>1.8V RAIL // 16 kHz</span>
+        </div>
+        <div class="chrome-rail-left">TRMK.DE · CONSTRAINT-NATIVE SYSTEMS</div>
+        <div class="chrome-rail-right">MICROCONTROLLERS × TINYML × TELEMETRY</div>
+        <div class="chrome-bottom-left">
+          <span>TOBIAS R.M.K. MEYER</span>
+          <span>·</span>
+          <span>LIVE VIRTUAL STAGE</span>
+        </div>
+        <div class="chrome-bottom-right" id="chromeSlideNum">01 / 06</div>
+      </div>
+
+      <!-- Bottom Progress Ribbon -->
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- ==================================================================
+           SLIDES CONTAINER (Add / duplicate <section class="slide"> to extend)
+           ================================================================== -->
+      <main class="slides-wrapper">
+
+        <!-- SLIDE 1: Master Cover (Matches Brand System Board Conference Slide) -->
+        <section class="slide active"
+                 data-section="01 // ARCHITECTURE"
+                 data-title="TRMK · Embedded × AI"
+                 data-summary="Master conference cover with live parametric dot-matrix wave, BGA array, and twin spectrograms.">
+          <div class="cover-stage">
+            <!-- Top Row: Live Parametric Dot-Matrix Sine Wave + Upper Spectrogram -->
+            <div class="cover-top-row">
+              <canvas id="coverSineCanvas" class="cover-sine-canvas" width="980" height="240"></canvas>
+              <canvas id="coverSpecTop" class="cover-spec-canvas" width="440" height="220"></canvas>
+            </div>
+
+            <!-- Center Row: 3x5 Parametric BGA Dot Matrix + Main TRMK Lockup -->
+            <div class="cover-center-lockup">
+              <svg class="cover-bga-dots" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Col 1: Marigold Solar -->
+                <g fill="#FFB703">
+                  <circle cx="34" cy="34" r="13"/>
+                  <circle cx="34" cy="82" r="13"/>
+                  <circle cx="34" cy="130" r="13"/>
+                  <circle cx="34" cy="178" r="13"/>
+                  <circle cx="34" cy="226" r="13"/>
+                </g>
+                <!-- Col 2: Botanical Emerald -->
+                <g fill="#00A859">
+                  <circle cx="88" cy="48" r="12.5"/>
+                  <circle cx="88" cy="89" r="12.5"/>
+                  <circle cx="88" cy="130" r="12.5"/>
+                  <circle cx="88" cy="171" r="12.5"/>
+                  <circle cx="88" cy="212" r="12.5"/>
+                </g>
+                <!-- Col 3: Teal / Sky Bridge -->
+                <g fill="#0096C7">
+                  <circle cx="140" cy="68" r="11.5"/>
+                  <circle cx="140" cy="99" r="11.5"/>
+                  <circle cx="140" cy="130" r="11.5"/>
+                  <circle cx="140" cy="161" r="11.5"/>
+                  <circle cx="140" cy="192" r="11.5"/>
+                </g>
+                <!-- Convergence Node: Cobalt Sky -->
+                <circle cx="192" cy="130" r="13" fill="#0077E6"/>
+              </svg>
+
+              <div class="cover-titles">
+                <div class="cover-brand-line">
+                  <span>TRMK</span>
+                  <span class="dot-sep">·</span>
+                  <span>EMBEDDED</span>
+                  <span class="x-sep">×</span>
+                  <span>AI</span>
+                </div>
+                <div class="cover-talk-subtitle">
+                  Constraint-Native Engineering: Pairing Ultra-Low-Power Silicon with Agentic AI &amp; Edge Inference
+                </div>
+                <div class="cover-speaker-row">
+                  <span class="telemetry-badge-dark">
+                    <span style="color:#FFB703;">2.03 µA</span>
+                    <span style="color:#00A6FB;">→</span>
+                    <span>SIGNAL</span>
+                  </span>
+                  <span class="kicker-pill">PRESS → OR SPACE TO ADVANCE · ? FOR STAGE TOOLS</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Neural Constellation Mesh + Lower Spectrogram -->
+            <div class="cover-bottom-row">
+              <svg class="cover-mesh-svg" viewBox="0 0 940 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="nodeBlueGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0077E6" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#0077E6" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Hairline Graph Edges -->
+                <g stroke="#22182C" stroke-opacity="0.16" stroke-width="1.5">
+                  <line x1="90" y1="92" x2="290" y2="54"/>
+                  <line x1="90" y1="92" x2="240" y2="188"/>
+                  <line x1="290" y1="54" x2="240" y2="188"/>
+                  <line x1="290" y1="54" x2="450" y2="146"/>
+                  <line x1="290" y1="54" x2="585" y2="86"/>
+                  <line x1="240" y1="188" x2="450" y2="146"/>
+                  <line x1="450" y1="146" x2="585" y2="86"/>
+                  <line x1="450" y1="146" x2="720" y2="194"/>
+                  <line x1="585" y1="86" x2="720" y2="194"/>
+                  <line x1="585" y1="86" x2="840" y2="112"/>
+                </g>
+                <!-- Nodes -->
+                <circle cx="290" cy="54" r="34" fill="url(#nodeBlueGlow)"/>
+                <circle cx="90" cy="92" r="7" fill="#00A859"/>
+                <circle cx="290" cy="54" r="10" fill="#0077E6"/>
+                <circle cx="240" cy="188" r="6" fill="#FFB703"/>
+                <circle cx="450" cy="146" r="7.5" fill="#00A859"/>
+                <circle cx="585" cy="86" r="6.5" fill="#22182C"/>
+                <circle cx="720" cy="194" r="7" fill="#FF5D8F"/>
+                <circle cx="840" cy="112" r="6" fill="#0077E6"/>
+              </svg>
+
+              <canvas id="coverSpecBot" class="cover-spec-canvas" width="440" height="220"></canvas>
+            </div>
+          </div>
+
+          <aside class="notes">
+            Welcome! Open with the core tension of Embedded × AI: cloud AI assumes infinite watts, while physical sensors live on coin cells and microamps. Hit <strong>Space</strong> to move into the thesis, or press <strong>C</strong> anytime to bring up the live speaker PiP camera dock.
+          </aside>
+        </section>
+
+        <!-- SLIDE 2: Thesis + Step-by-Step Build Fragments -->
+        <section class="slide"
+                 data-section="02 // MEASUREMENT"
+                 data-title="Green CI Does Not Measure Watts"
+                 data-summary="Step-reveal thesis pairing agentic coding loops with real hardware power-profiler telemetry.">
+          <span class="kicker-pill"><span class="live-dot"></span>02 · CORE THESIS</span>
+          <h2 class="slide-h1" style="margin-top:18px;">
+            Green CI Does Not <span class="grad-text">Measure Watts.</span>
+          </h2>
+          <p class="slide-lead" style="margin-top:14px;">
+            Unit tests pass in milliseconds on an M-series laptop while silently breaking a 5-year battery budget on silicon via a single un-gated peripheral clock.
+          </p>
+
+          <div class="thesis-grid">
+            <div class="pipeline-stack">
+              <div class="pipe-step" data-step="1">
+                <div class="pipe-left">
+                  <div class="pipe-num">01</div>
+                  <div>
+                    <div class="pipe-title">Agentic Firmware Synthesis</div>
+                    <div class="pipe-sub">Generate quantized CMSIS-NN kernel + DMA ring-buffer config</div>
+                  </div>
+                </div>
+                <div class="pipe-metric">ELF · 118 KB</div>
+              </div>
+
+              <div class="pipe-step" data-step="2">
+                <div class="pipe-left">
+                  <div class="pipe-num">02</div>
+                  <div>
+                    <div class="pipe-title">Hardware-in-the-Loop Flash (SWD)</div>
+                    <div class="pipe-sub">Automated probe flash onto target Cortex-M55 + Ethos-U NPU</div>
+                  </div>
+                </div>
+                <div class="pipe-metric">SWD · 1.2 s</div>
+              </div>
+
+              <div class="pipe-step highlight" data-step="3">
+                <div class="pipe-left">
+                  <div class="pipe-num" style="background:#00A859;color:#fff;">03</div>
+                  <div>
+                    <div class="pipe-title">Real Power-Meter Gate (PPK2 @ 100 kS/s)</div>
+                    <div class="pipe-sub">Assert sleep rail &lt; 2.5 µA and inference burst &lt; 6 µJ in CI</div>
+                  </div>
+                </div>
+                <div class="pipe-metric" style="color:#00E676;">PASS · 2.03 µA</div>
+              </div>
+            </div>
+
+            <div class="card-dark" data-step="4">
+              <div class="mono" style="font-size:13px;color:#00A6FB;margin-bottom:12px;">
+                CI POWER REGRESSION DIFF // PR #142
+              </div>
+              <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin-bottom:18px;">
+                Catching the Forgotten UART Clock
+              </div>
+              <div class="mono" style="font-size:15.5px;line-height:1.85;background:rgba(255,255,255,0.05);padding:18px;border-radius:14px;">
+                <div style="color:#FF5D8F;">- Naive Sleep (UART0 CLK ON):   412.0 µA  (21 days)</div>
+                <div style="color:#00E676;">+ Gated WFE  (PDM DMA only):      2.03 µA  (11.8 yrs)</div>
+                <div style="color:#FFB703;margin-top:8px;">→ 202× battery life recovered before merge.</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            Press Space four times on this slide to reveal each stage of the Hardware-in-the-Loop loop, ending with the real 412 µA vs 2.03 µA UART clock regression story.
+          </aside>
+        </section>
+
+        <!-- SLIDE 3: Live Interactive Silicon Power & Quantization Simulator -->
+        <section class="slide"
+                 data-section="03 // SILICON LAB"
+                 data-title="Interactive Power & Quantization Lab"
+                 data-summary="Live sliders & quantization buttons driving a 60fps PPK2 oscilloscope trace and CR2032 runtime model.">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <span class="kicker-pill"><span class="live-dot"></span>03 · INTERACTIVE LIVE WIDGET</span>
+              <h2 class="slide-h2" style="margin-top:12px;">
+                Quantization × Clock <span class="grad-text">Power Budget Lab</span>
+              </h2>
+            </div>
+            <div class="mono" style="font-size:14px;color:var(--trmk-muted);">
+              CLICK CONTROLS LIVE ON STAGE ↓
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <!-- Left Controls Card -->
+            <div class="card">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>WEIGHT / ACTIVATION PRECISION</span>
+                  <span class="control-val">NPU SIMD</span>
+                </div>
+                <div class="seg-buttons">
+                  <button class="seg-btn" data-quant="FP32">FP32</button>
+                  <button class="seg-btn active" data-quant="INT8">INT8</button>
+                  <button class="seg-btn" data-quant="INT4">INT4</button>
+                  <button class="seg-btn" data-quant="BIN1">1-BIT</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>MCU / NPU CLOCK FREQUENCY</span>
+                  <span class="control-val" id="lblClockVal">64 MHz</span>
+                </div>
+                <input id="sliderClock" class="trmk-slider" type="range" min="16" max="160" step="8" value="64" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>INFERENCE WAKE DUTY RATE</span>
+                  <span class="control-val" id="lblRateVal">2.0 Hz</span>
+                </div>
+                <input id="sliderRate" class="trmk-slider" type="range" min="0.5" max="20" step="0.5" value="2.0" />
+              </div>
+
+              <div style="margin-top:26px;padding:16px 18px;border-radius:14px;background:var(--trmk-gradient-soft);border:1px solid var(--trmk-border);font-size:15px;line-height:1.5;color:var(--trmk-ink);">
+                <strong>Race-to-Sleep Principle:</strong> Dropping from <code>FP32</code> to <code>INT8</code> shrinks active pulse width 4.2× so the rail returns to <code>2.03 µA</code> faster.
+              </div>
+            </div>
+
+            <!-- Right Live Telemetry & 60fps Oscilloscope -->
+            <div class="card-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="kpi-strip">
+                <div class="kpi-box">
+                  <div class="kpi-label">AVG CURRENT</div>
+                  <div class="kpi-num" id="kpiAvgUa" style="color:#FFB703;">15.4 µA</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">INFERENCE TIME</div>
+                  <div class="kpi-num" id="kpiLatency" style="color:#00A6FB;">2.4 ms</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">ENERGY / INF</div>
+                  <div class="kpi-num" id="kpiEnergy" style="color:#00E676;">10.8 µJ</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">CR2032 LIFE</div>
+                  <div class="kpi-num" id="kpiBattery">1.6 yrs</div>
+                </div>
+              </div>
+
+              <div class="scope-canvas-wrap">
+                <div class="scope-overlay-meta">
+                  <span>PPK2 LIVE TRACE // 1.8V VDD RAIL</span>
+                  <span id="scopeMetaRight" style="color:#FFB703;">PEAK 2.5 mA · SLEEP 2.03 µA · 52 KB SRAM</span>
+                </div>
+                <canvas id="powerScopeCanvas" width="1060" height="330"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            Interact with this live during the talk! Click FP32 first to show how wide the active current pulse becomes and how CR2032 life collapses to months, then switch to INT8 / INT4 and drag the Duty Rate slider down to 1 Hz to cross multiple years on a single coin cell.
+          </aside>
+        </section>
+
+        <!-- SLIDE 4: Interactive Acoustic Spectrogram & Wake-Word Pipeline -->
+        <section class="slide"
+                 data-section="04 // SIGNAL DSP"
+                 data-title="Acoustic Spectrogram & Edge Classifier"
+                 data-summary="Interactive 52-band real-time FFT visualizer switching between sleep floor, bearing fault, and wake-word.">
+          <span class="kicker-pill"><span class="live-dot"></span>04 · ACOUSTIC DSP PIPELINE</span>
+          <h2 class="slide-h2" style="margin-top:12px;">
+            From Raw PDM Bitstream to <span class="grad-text">Sub-2ms Decisions</span>
+          </h2>
+
+          <div class="spec-preset-bar">
+            <button class="preset-pill" data-acoustic="ambient">01 · Ambient Floor (2.03 µA)</button>
+            <button class="preset-pill" data-acoustic="bearing">02 · Bearing Harmonic Fault (4.2 kHz)</button>
+            <button class="preset-pill active" data-acoustic="wakeword">03 · Voice Wake-Word ("TRMK")</button>
+          </div>
+
+          <div class="dsp-stage-grid">
+            <div class="card-dark" style="padding:24px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:13px;color:rgba(247,246,242,0.72);margin-bottom:12px;">
+                <span>40-MEL FILTERBANK // 16 kHz · HANNING WINDOW</span>
+                <span id="acousticVerdict" style="font-weight:700;color:#FFB703;">WAKE WORD "TRMK" · 1.8 ms INT8</span>
+              </div>
+              <canvas id="acousticLabCanvas" width="960" height="380"></canvas>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="mono" style="font-size:13px;font-weight:700;color:var(--trmk-blue);">
+                  INT8 SOFTMAX OUTPUT TENSOR
+                </div>
+                <div style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-top:6px;">
+                  On-Chip Classifier
+                </div>
+
+                <div class="class-meter-list">
+                  <div>
+                    <div class="class-row-head">
+                      <span>[0] AMBIENT_NOISE</span>
+                      <span id="valAmbient">2%</span>
+                    </div>
+                    <div class="meter-track">
+                      <div id="barAmbient" class="meter-fill" style="width:2%;background:#00A859;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="class-row-head">
+                      <span>[1] BEARING_FAULT_4K</span>
+                      <span id="valBearing">4%</span>
+                    </div>
+                    <div class="meter-track">
+                      <div id="barBearing" class="meter-fill" style="width:4%;background:#FF5D8F;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="class-row-head">
+                      <span>[2] WAKEWORD_TRMK</span>
+                      <span id="valWake">94%</span>
+                    </div>
+                    <div class="meter-track">
+                      <div id="barWake" class="meter-fill" style="width:94%;background:#FFB703;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mono" style="font-size:13.5px;padding:14px 16px;border-radius:12px;background:var(--trmk-bg);border:1px solid var(--trmk-border);color:var(--trmk-muted);">
+                Zero cloud round-trips · Raw audio never leaves SRAM.
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            Click between the three acoustic presets to demonstrate two-stage cascading: hardware energy threshold keeps the NPU asleep during Ambient Floor, and only runs the 40-Mel INT8 classifier when acoustic energy crosses threshold.
+          </aside>
+        </section>
+
+        <!-- SLIDE 5: Interactive Code + Silicon Memory Bench -->
+        <section class="slide"
+                 data-section="05 // HONEST BENCH"
+                 data-title="Zero-Malloc Static Arena Loop"
+                 data-summary="Interactive code walkthrough synchronized with SRAM, Flash, and Power Rail silicon telemetry.">
+          <span class="kicker-pill"><span class="live-dot"></span>05 · FIRMWARE ARCHITECTURE</span>
+          <h2 class="slide-h2" style="margin-top:12px;">
+            Deterministic <span class="grad-text">Zero-Malloc Inference</span>
+          </h2>
+
+          <div class="bench-grid">
+            <div class="card-dark">
+              <div class="code-tabs">
+                <button class="code-tab" data-bench="dma">1 · Autonomous PDM DMA</button>
+                <button class="code-tab active" data-bench="npu">2 · CMSIS-NN INT8 Invoke</button>
+                <button class="code-tab" data-bench="wfe">3 · Immediate WFE Sleep</button>
+              </div>
+
+              <div class="code-lines" id="benchCodeBlock">
+                <div class="code-line"><span class="cmt">// Static 52 KB tensor arena pinned in fast DTCM SRAM</span></div>
+                <div class="code-line"><span class="kw">alignas</span>(<span class="num">16</span>) <span class="kw">static uint8_t</span> arena[<span class="num">52</span> * <span class="num">1024</span>];</div>
+                <div class="code-line"><span class="fn">pdm_dma_arm_window</span>(&amp;ring_buf, <span class="num">16000</span>, <span class="num">320</span>);</div>
+                <div class="code-line"> </div>
+                <div class="code-line"><span class="kw">if</span> (<span class="fn">dsp_energy_gate_triggered</span>(&amp;ring_buf)) {</div>
+                <div class="code-line">  <span class="fn">mel_filterbank_q7</span>(&amp;ring_buf, input_tensor-&gt;data.int8);</div>
+                <div class="code-line">  <span class="fn">trmk_npu_invoke_int8</span>(&amp;micro_interpreter, arena);</div>
+                <div class="code-line">  <span class="fn">ble_adv_emit_telemetry</span>(output_tensor-&gt;data.int8);</div>
+                <div class="code-line">}</div>
+                <div class="code-line"><span class="fn">clock_gate_peripherals</span>();</div>
+                <div class="code-line"><span class="fn">__WFE</span>(); <span class="cmt">// Back to 2.03 µA retention rail in 4 µs</span></div>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="mono" style="font-size:13px;font-weight:700;color:var(--trmk-blue);margin-bottom:18px;">
+                  LIVE SILICON FOOTPRINT
+                </div>
+
+                <div class="mem-gauge">
+                  <div class="class-row-head">
+                    <span>SRAM ARENA</span>
+                    <span id="valBenchSram">52 KB / 256 KB (20%)</span>
+                  </div>
+                  <div class="meter-track">
+                    <div id="barBenchSram" class="meter-fill" style="width:20%;background:#FFB703;"></div>
+                  </div>
+                </div>
+
+                <div class="mem-gauge">
+                  <div class="class-row-head">
+                    <span>XIP FLASH</span>
+                    <span id="valBenchFlash">118 KB / 1 MB (12%)</span>
+                  </div>
+                  <div class="meter-track">
+                    <div id="barBenchFlash" class="meter-fill" style="width:24%;background:#0077E6;"></div>
+                  </div>
+                </div>
+
+                <div class="mem-gauge">
+                  <div class="class-row-head">
+                    <span>INSTANTANEOUS RAIL</span>
+                    <span id="valBenchPower">2.9 mA for 1.8 ms</span>
+                  </div>
+                  <div class="meter-track">
+                    <div id="barBenchPower" class="meter-fill" style="width:58%;background:#00A859;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="benchExplain" style="padding:18px;border-radius:16px;background:var(--trmk-bg);border:1px solid var(--trmk-border);font-size:16.5px;line-height:1.5;color:var(--trmk-ink);">
+                4x packed INT8 dot-products execute in 1.8 ms; arena tensor memory is statically pinned.
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            Click tabs 1, 2, and 3 to walk the audience line-by-line through DMA acquisition, INT8 SIMD invocation, and immediate clock-gated WFE return to 2.03 µA.
+          </aside>
+        </section>
+
+        <!-- SLIDE 6: Bento Summary & Closing Callout -->
+        <section class="slide"
+                 data-section="06 // FIELD NOTES"
+                 data-title="Constraint-Native Takeaways & Q&A"
+                 data-summary="Reusable 3-card bento grid layout and closing brand lockup.">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <span class="kicker-pill"><span class="live-dot"></span>06 · SUMMARY &amp; OPEN BENCH</span>
+              <h2 class="slide-h1" style="margin-top:16px;">
+                Build Small. Measure <span class="grad-text">Every Microamp.</span>
+              </h2>
+            </div>
+            <img src="../trmk-brand-kit/trmk-wordmark-branching-k.svg" alt="TRMK" style="height:76px;width:auto;" />
+          </div>
+
+          <div class="bento-grid">
+            <div class="card">
+              <div class="bento-num">01 // HARDWARE IN CI</div>
+              <div class="bento-title">Automate the Bench</div>
+              <p class="bento-body">
+                Wire SWD probes + power profilers directly into agentic loops so firmware optimizations are proven in Joules, not guesses.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="bento-num">02 // CASCADED WAKE</div>
+              <div class="bento-title">Gate Before Compute</div>
+              <p class="bento-body">
+                Pair analog/DMA thresholds with INT8 micro-models so 99.4% of real-world wall-clock time stays on the 2.03 µA retention rail.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="bento-num">03 // HONEST ARTIFACTS</div>
+              <div class="bento-title">Share the Raw Traces</div>
+              <p class="bento-body">
+                Open schematics, reproducible ELF binaries, and unfiltered oscilloscope captures beat black-box benchmarks every time.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-dark" style="margin-top:28px;padding:24px 34px;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:20px;">
+              <img src="../trmk-brand-kit/trmk-chip-waveform-icon.svg" alt="Chip" style="width:56px;height:56px;background:#F7F6F2;border-radius:14px;padding:4px;" />
+              <div>
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;">
+                  Field Notes, Schematics &amp; Talks → <span style="color:#FFB703;">trmk.de</span>
+                </div>
+                <div class="mono" style="font-size:14px;color:rgba(247,246,242,0.72);margin-top:4px;">
+                  /projects · /talks · /writing · /field
+                </div>
+              </div>
+            </div>
+            <div class="telemetry-badge-dark" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);">
+              <span style="color:#00E676;">● Q&amp;A OPEN</span>
+              <span>·</span>
+              <span style="color:#FFB703;">TRMK</span>
+            </div>
+          </div>
+
+          <aside class="notes">
+            Wrap up with the three constraint-native pillars and invite questions! Leave this slide up during Q&amp;A with the speaker camera dock active (<code>C</code> key).
+          </aside>
+        </section>
+
+      </main>
+
+      <!-- Live Virtual Presenter Camera PiP Dock (`C` to toggle, `Shift+C` to move corner) -->
+      <div class="camera-dock" id="cameraDock">
+        <video class="camera-video" id="cameraVideo" autoplay playsinline muted></video>
+        <div class="camera-placeholder" id="cameraConnectTrigger" title="Click to toggle live browser webcam, or crop OBS camera here">
+          <div style="font-weight:700;color:#FFB703;">● SPEAKER CAM SLOT</div>
+          <div>Click for Live Webcam or use OBS PiP</div>
+        </div>
+        <div class="camera-lower-third">
+          <span><strong>TOBIAS MEYER</strong> · TRMK</span>
+          <span style="color:#00E676;">LIVE</span>
+        </div>
+      </div>
+
+      <!-- Signal Laser Pointer Overlay (`L` key) -->
+      <canvas id="laserCanvas" width="1920" height="1080"></canvas>
+    </div>
+  </div>
+
+  <!-- Minimal Auto-Collapsing Stage HUD (`H` to hide completely for OBS/Streams) -->
+  <nav class="hud-bar" aria-label="Presentation controls">
+    <button class="hud-btn" id="btnPrev" title="Previous Step / Slide (←)">←</button>
+    <span class="hud-counter" id="hudCounter">01 / 06</span>
+    <button class="hud-btn" id="btnNext" title="Next Step / Slide (→ or Space)">→</button>
+    <span class="hud-sep"></span>
+    <button class="hud-btn" id="btnOverview" title="Slide Overview Grid (O)">Grid</button>
+    <button class="hud-btn" id="btnLaser" title="Signal Laser Pointer (L)">Laser</button>
+    <button class="hud-btn" id="btnCam" title="Speaker PiP Camera Dock (C / Shift+C)">Cam PiP</button>
+    <button class="hud-btn" id="btnNotes" title="Speaker Notes Drawer (N)">Notes</button>
+    <button class="hud-btn" id="btnPresenter" title="Synced Dual-Screen Presenter Console (P)">Presenter ↗</button>
+    <button class="hud-btn" id="btnFullscreen" title="Fullscreen (F)">Full</button>
+    <button class="hud-btn" id="btnHelp" title="Keyboard Shortcuts (?)">?</button>
+  </nav>
+
+  <!-- Speaker Notes Drawer (`N`) -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div id="notesContent"></div>
+  </aside>
+
+  <!-- Slide Overview Grid Modal (`O`) -->
+  <div class="modal-backdrop" id="overviewModal">
+    <div class="overview-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-family:var(--font-display);font-size:26px;font-weight:800;">Slide Overview</div>
+        <span class="mono" style="font-size:13px;color:#FFB703;">PRESS ESC OR CLICK SLIDE</span>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal (`?`) -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="overview-panel" style="max-width:720px;">
+      <div style="font-family:var(--font-display);font-size:26px;font-weight:800;">
+        TRMK Virtual Stage · Shortcuts
+      </div>
+      <div class="shortcut-grid">
+        <div class="shortcut-row"><span>Next fragment / slide</span><kbd>→ / Space</kbd></div>
+        <div class="shortcut-row"><span>Previous fragment / slide</span><kbd>←</kbd></div>
+        <div class="shortcut-row"><span>Slide overview grid</span><kbd>O</kbd></div>
+        <div class="shortcut-row"><span>Signal laser pointer</span><kbd>L</kbd></div>
+        <div class="shortcut-row"><span>Speaker PiP camera dock</span><kbd>C</kbd></div>
+        <div class="shortcut-row"><span>Cycle PiP camera corner</span><kbd>Shift + C</kbd></div>
+        <div class="shortcut-row"><span>Synced presenter popup</span><kbd>P</kbd></div>
+        <div class="shortcut-row"><span>Speaker notes drawer</span><kbd>N</kbd></div>
+        <div class="shortcut-row"><span>OBS transparent alpha mode</span><kbd>T</kbd></div>
+        <div class="shortcut-row"><span>Hide / show bottom HUD</span><kbd>H</kbd></div>
+        <div class="shortcut-row"><span>Fullscreen stage</span><kbd>F</kbd></div>
+        <div class="shortcut-row"><span>Jump to slide 1–9</span><kbd>1 – 9</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./trmk-deck.js"></script>
+</body>
+</html>
