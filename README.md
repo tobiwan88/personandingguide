@@ -1,9 +1,10 @@
-# Personandingguide
+# TRMK Brand Guide & Templates
 
-TRMK identity for embedded systems, AI, and engineering storytelling. The visual direction pairs real technical constraints with a bright, precise, approachable style.
+Core brand guide, anti-slop design system, and reusable templates for **TRMK** (`trmk.de`, YouTube, talks, and agentic AI workflows).
 
-- `trmk-brand-kit/` — brand guide, color and type system, and SVG marks. Start with the [brand overview](trmk-brand-kit/brand-guide.md) or open the [visual guide](trmk-brand-kit/brand-guide.html).
-- `banners/` — social banners
-- `stickers/` — sticker designs
-- `thumbnails/` — video thumbnails
-- `presentation/` — interactive presentation ([details](presentation/README.md))
+- **[brand-guide.md](brand-guide.md)** — Core brand guide, manifesto, three content pillars, anti-slop rules, semantic design tokens, and visual/thumbnail guidelines.
+- `trmk-brand-kit/` — Reusable SVG brand marks (wordmark, BGA-spectrogram emblem, chip-waveform icon).
+- `banners/` — Social banner templates.
+- `thumbnails/` — YouTube thumbnail template.
+- `stickers/` — Sticker SVGs and print sheets.
+- `presentation/` — Interactive slide deck template ([details](presentation/README.md)).
