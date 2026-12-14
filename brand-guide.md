@@ -51,6 +51,7 @@ At TRMK, untested AI promises and green CI checkmarks without a measurement don'
 ### A. Closed 3-Signal Color System (STRICT)
 - **Ratio:** 90% neutral (`#F7F6F2`, `#FFFFFF`, `#22182C`), max 10% signal color, max 1 primary pillar color per module/section.
 - **Marigold Contrast Rule (STRICT):** NEVER use `#FFB703` as text or a `1px` line on light surfaces (`#F7F6F2`/`#FFFFFF`). Always use `hardware_power_text: #9E6B00` for light-surface text labels. Reserve `#FFB703` for fills, bars, nodes, or dark-surface callouts.
+- **Dark Surface Contrast Rule (`#22182C`):** Never reuse light-surface `ink.secondary` (`#554A61`) or `surface.hairline` on `#22182C`. Use `ink.inverted_secondary` (`rgba(247, 246, 242, 0.68)`), `surface.inverted_hairline` (`rgba(247, 246, 242, 0.16)`), and `signal.agentic_ai_inverted` (`#4DA6FF`) for small Cobalt telemetry labels on dark backgrounds.
 - **Only Allowed Gradient:** `linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%)` — reserved strictly for spectrograms, telemetry plots, brand marks, and `2px–3px` accent rules.
 
 ### B. Typography
@@ -82,18 +83,21 @@ At TRMK, untested AI promises and green CI checkmarks without a measurement don'
     "canvas": "#F7F6F2",
     "paper": "#FFFFFF",
     "inverted": "#22182C",
-    "hairline": "rgba(34, 24, 44, 0.14)"
+    "hairline": "rgba(34, 24, 44, 0.14)",
+    "inverted_hairline": "rgba(247, 246, 242, 0.16)"
   },
   "ink": {
     "primary": "#22182C",
     "secondary": "#554A61",
-    "inverted": "#F7F6F2"
+    "inverted": "#F7F6F2",
+    "inverted_secondary": "rgba(247, 246, 242, 0.68)"
   },
   "signal": {
     "hardware_power": "#FFB703",
     "hardware_power_text": "#9E6B00",
     "biodiversity_field": "#00A859",
-    "agentic_ai": "#0077E6"
+    "agentic_ai": "#0077E6",
+    "agentic_ai_inverted": "#4DA6FF"
   },
   "gradient": {
     "signal_spectrum": "linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%)"
@@ -107,6 +111,11 @@ At TRMK, untested AI promises and green CI checkmarks without a measurement don'
     "radius_container": "2px",
     "border_width": "1px",
     "grid_dot_spacing": "24px"
+  },
+  "motion": {
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "duration_ui": "220ms",
+    "duration_trace": "1200ms"
   }
 }
 ```
@@ -117,6 +126,7 @@ At TRMK, untested AI promises and green CI checkmarks without a measurement don'
 
 - **STRICT NO-CARD POLICY:** No white boxes, no KPI cards, no bordered bullet lists. Max 1 core idea (≤ 25 words body copy) per slide.
 - **Contrast Rhythm:** Never more than 2 light slides in a row. Alternate full-bleed real photo, light editorial (`#F7F6F2`), and dark instrument (`#22182C`).
+- **Motion = Signal Flow:** Strictly use `cubic-bezier(0.22, 1, 0.36, 1)` (`220ms` UI/state transitions, `1200ms` SVG trace draw-in). Never use `ease-in-out`, spring, or bounce curves.
 - **5 Slide Archetypes:**
   1. **Full-Bleed Reality** — Edge-to-edge real photo + directional scrim + free `Sora 800` headline + minimal `Fira Code` HUD.
   2. **Monumental Metric** — Giant number (`200–250px`, state change `103 °C -> 38 °C`) + asymmetric editorial context column.
@@ -135,7 +145,12 @@ Keep the bottom-right `260×84px` clear on YouTube thumbnails for the duration b
 
 ## 7. Assets & Reusable Templates
 
-- `trmk-brand-kit/` — [Branching K Wordmark](trmk-brand-kit/trmk-wordmark-branching-k.svg), [BGA-to-Spectrogram Emblem](trmk-brand-kit/trmk-bga-spectrogram-emblem.svg), [Chip-Waveform Icon](trmk-brand-kit/trmk-chip-waveform-icon.svg)
+### SVG Brand Marks (`trmk-brand-kit/`) — Always embed the real SVG, never recreate with CSS shapes
+- **[Branching K Wordmark](trmk-brand-kit/trmk-wordmark-branching-k.svg)** — Header, cover mastheads, banners, and slide footers (wide horizontal lockup; never squeeze into tiny square slots).
+- **[BGA-to-Spectrogram Emblem](trmk-brand-kit/trmk-bga-spectrogram-emblem.svg)** — Hero panels, closing slides, and stickers.
+- **[Chip-Waveform Icon](trmk-brand-kit/trmk-chip-waveform-icon.svg)** — Favicon, social avatars, and compact corner bugs.
+
+### Reusable Templates
 - `banners/` — Social masthead templates (LinkedIn, X/Twitter)
 - `thumbnails/` — YouTube thumbnail template
 - `stickers/` — Sticker SVGs & print sheets

@@ -4,16 +4,18 @@
   --trmk-paper: #FFFFFF;
   --trmk-inverted: #22182C;
   --trmk-hairline: rgba(34, 24, 44, 0.14);
-  --trmk-hairline-inv: rgba(247, 246, 242, 0.18);
+  --trmk-hairline-inv: rgba(247, 246, 242, 0.16);
 
   --trmk-ink: #22182C;
   --trmk-ink-secondary: #554A61;
   --trmk-ink-inverted: #F7F6F2;
+  --trmk-ink-inverted-secondary: rgba(247, 246, 242, 0.68);
 
   --trmk-hw: #FFB703;
   --trmk-hw-text: #9E6B00;
   --trmk-bio: #00A859;
   --trmk-ai: #0077E6;
+  --trmk-ai-inverted: #4DA6FF;
   --trmk-spectrum: linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%);
 
   --font-display: 'Sora', system-ui, sans-serif;
@@ -21,6 +23,8 @@
   --font-mono: 'Fira Code', ui-monospace, monospace;
 
   --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 220ms;
+  --duration-trace: 1200ms;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
