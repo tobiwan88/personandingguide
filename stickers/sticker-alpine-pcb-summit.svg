@@ -7,15 +7,15 @@
     </linearGradient>
     <linearGradient id="sunHalo" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFB703"/>
-      <stop offset="60%" stop-color="#FF5D8F"/>
-      <stop offset="100%" stop-color="#00A6FB"/>
+      <stop offset="60%" stop-color="#00A859"/>
+      <stop offset="100%" stop-color="#0077E6"/>
     </linearGradient>
     <linearGradient id="ridgeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#00A859"/>
       <stop offset="100%" stop-color="#0A683B"/>
     </linearGradient>
     <linearGradient id="ridgeRight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00A6FB"/>
+      <stop offset="0%" stop-color="#0077E6"/>
       <stop offset="100%" stop-color="#005BB5"/>
     </linearGradient>
     <clipPath id="hexClip">
@@ -67,7 +67,7 @@
       <path d="M 74 236 L 98 212 H 122 L 138 192" stroke="#FFB703" stroke-width="3.5"/>
       <!-- Main Bolted Crux Climbing Line (Coral -> Marigold) -->
       <path d="M 138 236 L 138 206 L 158 184 V 156 L 146 140 L 154 92"
-            stroke="#FF5D8F" stroke-width="4" stroke-dasharray="1 0"/>
+            stroke="#00A859" stroke-width="4" stroke-dasharray="1 0"/>
       <!-- Right Glacier Trace -->
       <path d="M 214 236 L 214 202 L 234 182 H 256" stroke="#FFB703" stroke-width="3.2"/>
     </g>
@@ -75,9 +75,9 @@
     <!-- Climbing Bolt / PCB Via Anchor Pads along Route -->
     <g>
       <circle cx="138" cy="206" r="5" fill="#FFB703"/><circle cx="138" cy="206" r="2" fill="#22182C"/>
-      <circle cx="158" cy="184" r="5" fill="#00A6FB"/><circle cx="158" cy="184" r="2" fill="#22182C"/>
+      <circle cx="158" cy="184" r="5" fill="#0077E6"/><circle cx="158" cy="184" r="2" fill="#22182C"/>
       <circle cx="158" cy="156" r="5" fill="#00E676"/><circle cx="158" cy="156" r="2" fill="#22182C"/>
-      <circle cx="146" cy="140" r="5" fill="#FF5D8F"/><circle cx="146" cy="140" r="2" fill="#22182C"/>
+      <circle cx="146" cy="140" r="5" fill="#00A859"/><circle cx="146" cy="140" r="2" fill="#22182C"/>
       <!-- Summit Anchor -->
       <circle cx="154" cy="84" r="7" fill="#FFB703"/>
       <circle cx="154" cy="84" r="3" fill="#FFFFFF"/>

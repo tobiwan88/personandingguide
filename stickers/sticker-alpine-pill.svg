@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="alpinePillGrad" x1="0%" y1="50%" x2="100%" y2="50%">
       <stop offset="0%" stop-color="#FFB703"/>
-      <stop offset="36%" stop-color="#FF5D8F"/>
+      <stop offset="36%" stop-color="#00A859"/>
       <stop offset="70%" stop-color="#00A859"/>
       <stop offset="100%" stop-color="#0077E6"/>
     </linearGradient>

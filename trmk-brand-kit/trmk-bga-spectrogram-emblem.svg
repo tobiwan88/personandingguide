@@ -2,8 +2,8 @@
   <defs>
     <linearGradient id="specGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFB703"/>
-      <stop offset="50%" stop-color="#FF5D8F"/>
-      <stop offset="100%" stop-color="#00A6FB"/>
+      <stop offset="50%" stop-color="#00A859"/>
+      <stop offset="100%" stop-color="#0077E6"/>
     </linearGradient>
   </defs>
 

@@ -2,12 +2,12 @@
   <defs>
     <linearGradient id="sunsetDie" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FFB703"/>
-      <stop offset="46%" stop-color="#FF5D8F"/>
+      <stop offset="46%" stop-color="#00A859"/>
       <stop offset="100%" stop-color="#22182C"/>
     </linearGradient>
     <linearGradient id="glacierWave" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00A859"/>
-      <stop offset="50%" stop-color="#00A6FB"/>
+      <stop offset="50%" stop-color="#0077E6"/>
       <stop offset="100%" stop-color="#0077E6"/>
     </linearGradient>
     <clipPath id="dieScreenClip">
@@ -40,30 +40,30 @@
     <!-- QFN Multi-Color Anodized IC Pins (5 per side!) -->
     <!-- Top Pins -->
     <rect x="82" y="24" width="14" height="30" rx="4" fill="#FFB703"/>
-    <rect x="114" y="24" width="14" height="30" rx="4" fill="#FF5D8F"/>
+    <rect x="114" y="24" width="14" height="30" rx="4" fill="#00A859"/>
     <rect x="153" y="24" width="14" height="30" rx="4" fill="#00A859"/>
-    <rect x="192" y="24" width="14" height="30" rx="4" fill="#00A6FB"/>
+    <rect x="192" y="24" width="14" height="30" rx="4" fill="#0077E6"/>
     <rect x="224" y="24" width="14" height="30" rx="4" fill="#0077E6"/>
 
     <!-- Bottom Pins -->
     <rect x="82" y="266" width="14" height="30" rx="4" fill="#FFB703"/>
-    <rect x="114" y="266" width="14" height="30" rx="4" fill="#FF5D8F"/>
+    <rect x="114" y="266" width="14" height="30" rx="4" fill="#00A859"/>
     <rect x="153" y="266" width="14" height="30" rx="4" fill="#00A859"/>
-    <rect x="192" y="266" width="14" height="30" rx="4" fill="#00A6FB"/>
+    <rect x="192" y="266" width="14" height="30" rx="4" fill="#0077E6"/>
     <rect x="224" y="266" width="14" height="30" rx="4" fill="#0077E6"/>
 
     <!-- Left Pins -->
     <rect x="24" y="82" width="30" height="14" rx="4" fill="#FFB703"/>
-    <rect x="24" y="114" width="30" height="14" rx="4" fill="#FF5D8F"/>
+    <rect x="24" y="114" width="30" height="14" rx="4" fill="#00A859"/>
     <rect x="24" y="153" width="30" height="14" rx="4" fill="#00A859"/>
-    <rect x="24" y="192" width="30" height="14" rx="4" fill="#00A6FB"/>
+    <rect x="24" y="192" width="30" height="14" rx="4" fill="#0077E6"/>
     <rect x="24" y="224" width="30" height="14" rx="4" fill="#0077E6"/>
 
     <!-- Right Pins -->
     <rect x="266" y="82" width="30" height="14" rx="4" fill="#FFB703"/>
-    <rect x="266" y="114" width="30" height="14" rx="4" fill="#FF5D8F"/>
+    <rect x="266" y="114" width="30" height="14" rx="4" fill="#00A859"/>
     <rect x="266" y="153" width="30" height="14" rx="4" fill="#00A859"/>
-    <rect x="266" y="192" width="30" height="14" rx="4" fill="#00A6FB"/>
+    <rect x="266" y="192" width="30" height="14" rx="4" fill="#0077E6"/>
     <rect x="266" y="224" width="30" height="14" rx="4" fill="#0077E6"/>
 
     <!-- Outer Silicon Package -->

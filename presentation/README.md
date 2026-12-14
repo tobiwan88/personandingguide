@@ -1,30 +1,22 @@
-# TRMK · Interactive Virtual Presentation Base (`1920×1080`)
+# TRMK · S+ No-Card Presentation Template (`1920×1080`)
 
-Zero-dependency, browser-native 16:9 conference deck and live virtual presentation stage built on the **TRMK Alpine Signal Pop** design system.
+Keynote-Architektur für technische Talks ohne Karten-Slop.
 
-## Quick Start
-Open `index.html` directly in any modern browser, or add it as an **OBS Browser Source** (`1920×1080`, URL `file:///.../presentation/index.html?hud=0`).
+## Regeln (STRICT)
+- **No-Card Policy:** Keine weißen Boxen, keine KPI-Karten, keine umrahmten Bullet-Listen. Maximal 1 Kernaussage (≤ 25 Wörter Fließtext) pro Folie.
+- **Kontrast-Dramaturgie:** Niemals mehr als 2 helle Folien hintereinander. Wechsel zwischen Vollbild-Foto, hellem Editorial (`#F7F6F2`) und dunklem Messgerät-Modus (`#22182C`).
+- **Animation = Signalfluss:** Technisch-präzises Easing (`cubic-bezier(0.22, 1, 0.36, 1)`), keine Bounce- oder Zoom-Effekte.
 
-## Stage Controls & Hotkeys
-| Key | Action |
-| --- | --- |
-| `→` / `Space` | Reveal next `[data-step]` fragment or advance slide |
-| `←` | Step back |
-| `1` – `9` | Jump directly to slide |
-| `O` | Toggle bird's-eye Slide Overview Grid |
-| `L` | Toggle glowing Alpine Signal Pop **Laser Pointer** |
-| `C` / `Shift+C` | Toggle **Speaker PiP Camera Dock** (click inside dock to enable live browser webcam!) / cycle corner |
-| `P` | Open synced **Dual-Screen Presenter Console** (with notes, next slide & stopwatch via `BroadcastChannel`) |
-| `N` | Toggle inline Speaker Notes drawer |
-| `T` | Toggle OBS transparent background mode |
-| `H` | Hide/show floating HUD bar |
-| `F` | Toggle Fullscreen |
-| `?` | Show shortcut cheat-sheet |
+## Die 5 Slide-Archetypen
+1. **Full-Bleed Reality** — Randloses Vollbild-Foto + weicher Scrim (`linear-gradient(to top, rgba(34,24,44,0.85), transparent)`), große `Sora 800`-Headline und `Fira Code`-HUD.
+2. **Monumental Metric** — Gigantische Kennzahl (`160–200px`, animierter Zustandswechsel `103 °C -> 38 °C` per Fragment-Step) frei auf dem Canvas + 1 Satz Kontext.
+3. **Live Scope / Real Trace** — Dunkler `#22182C`-Messgerät-Canvas mit PPK2-Stromkurve aus JSON-Datenarray, SVG `stroke-dashoffset`-Zeichnung und `PEAK`/`SLEEP`-Callouts.
+4. **Animated System Trace** — Offenes PCB-Leiterbahn-SVG (`CODE -> FLASH -> MEASURE -> FIX`) mit animierten `<animateMotion>`-Signalimpulsen und Fragment-Steps (`opacity: 0.2` für inaktive Pfade).
+5. **Hard Split (50 / 50)** — 50 % randloses Foto ohne Margin/Border + 50 % ruhiger `#F7F6F2`-Editorial-Raum mit einer starken These.
 
-## Reusable Slide Archetypes Included
-1. **Master Conference Cover** — Live 60fps parametric dot-matrix sine wave, `3×5` BGA array, neural mesh, and twin breathing spectrograms (matches the Brand System Board).
-2. **Step-Reveal Thesis (`[data-step]`)** — Progressive fragment builds + dark regression diff card.
-3. **Interactive Silicon Lab** — Live precision (`FP32` / `INT8` / `INT4` / `1-BIT`) & clock/duty sliders driving a real-time 60fps PPK2 oscilloscope canvas.
-4. **Interactive Acoustic DSP Lab** — Real-time 52-band FFT visualizer + softmax confidence meters.
-5. **Interactive Code + Silicon Memory Bench** — Step-highlighted `Fira Code` firmware walkthrough synced to SRAM / Flash / Power gauges.
-6. **3-Column Bento Summary & Q&A** — Takeaway cards + closing `trmk.de` callout.
+## Steuerung
+| Taste | Aktion |
+| :--- | :--- |
+| `ArrowRight` / `Space` | Nächster Fragment-Step oder nächste Folie |
+| `ArrowLeft` | Vorheriger Fragment-Step oder vorherige Folie |
+| `Home` / `End` | Erste / letzte Folie |

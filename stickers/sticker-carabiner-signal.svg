@@ -6,13 +6,13 @@
       <stop offset="100%" stop-color="#FFB703"/>
     </linearGradient>
     <linearGradient id="screwSleeve" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FF5D8F"/>
+      <stop offset="0%" stop-color="#00A859"/>
       <stop offset="100%" stop-color="#D9386A"/>
     </linearGradient>
     <linearGradient id="ropeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFB703"/>
-      <stop offset="45%" stop-color="#FF5D8F"/>
-      <stop offset="100%" stop-color="#00A6FB"/>
+      <stop offset="45%" stop-color="#00A859"/>
+      <stop offset="100%" stop-color="#0077E6"/>
     </linearGradient>
     <filter id="dieCutBiner" x="-12%" y="-16%" width="124%" height="136%">
       <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="dilated"/>

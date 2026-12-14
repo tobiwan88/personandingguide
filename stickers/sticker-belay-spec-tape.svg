@@ -19,7 +19,7 @@
 
     <!-- Left Bold Diagonal Alpine Signal Pop Color Chevrons -->
     <polygon points="20,28 96,28 56,162 20,162" fill="#FFB703"/>
-    <polygon points="96,28 142,28 102,162 56,162" fill="#FF5D8F"/>
+    <polygon points="96,28 142,28 102,162 56,162" fill="#00A859"/>
     <polygon points="142,28 188,28 148,162 102,162" fill="#00A859"/>
     <polygon points="188,28 234,28 194,162 148,162" fill="#0077E6"/>
 
