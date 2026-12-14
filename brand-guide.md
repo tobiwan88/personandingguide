@@ -9,7 +9,7 @@ Default language: **English** (body copy may switch to German when needed; telem
 
 **Tobias R.M.K. Meyer** builds where bits meet biology and battery budgets. Built on years of low-power embedded experience — from energy-harvesting devices and industrial sensors to autonomous forest bioacoustics — he turns hard physical constraints into new ideas.
 
-Between oscilloscope probes, microamp sleep budgets, and field deployments, he also documents the honest reality of modern AI-assisted engineering: moving past one-shot hype toward iterative agentic workflows that are wired to real hardware and verified against real measurements. No glossy marketing — just field and bench notes.
+Between oscilloscope probes, microamp sleep budgets, and field deployments, he documents how modern agentic AI changes real engineering: AI today can operate at expert level, yet domain knowledge and knowing *what* to build remain decisive for nudging agents in the right direction and verifying every result against real hardware. No glossy marketing — just field and bench notes.
 
 ### Core Positioning & Claim
 - **Primary Claim:** *Built on years of low-power embedded experience — creating new ideas from real-world constraints.*
@@ -24,7 +24,7 @@ In the cloud, compute is cheap. In the forest — or on a 300-gram robot — eve
 
 You can't nail a data center to a tree. Bioacoustic sensors and edge-ML models have to run on tiny microcontrollers at `2 µA` sleep current, in rain, cold, and tight SRAM budgets. Those physical limits are the core of TRMK: **limits are where creative engineering begins.**
 
-The same rule applies to AI in engineering. One prompt, finished product breaks the moment it meets real hardware. An agent can write firmware in seconds and still miss the interrupt blocking deep sleep. Useful agentic workflows emerge only through honest iteration — agents checked against real power profilers, schematics, and spectrograms.
+The same principle shapes how TRMK uses AI. Modern AI agents can operate at expert level across code, schematics, and analysis — but defining *what* is worth building and having the domain knowledge to nudge the agent in the right direction still makes all the difference. Real engineering happens when expert agents are guided by clear constraints and grounded in real power profilers, schematics, and spectrograms.
 
 At TRMK, untested AI promises and green CI checkmarks without a measurement don't count. **Green CI pipelines don't measure watts — and no birdsong waits for a cloud roundtrip.**
 
