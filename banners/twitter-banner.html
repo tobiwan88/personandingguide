@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1500, initial-scale=1.0" />
-  <title>TRMK · X / Twitter Banner (1500×500 · S+ Personal Masthead)</title>
+  <title>TRMK · X / Twitter Banner (1500×500)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
@@ -37,20 +37,20 @@
       border-right: 1px solid rgba(34, 24, 44, 0.16);
     }
 
-    .wordmark { height: 50px; width: auto; display: block; }
+    .wordmark { height: 48px; width: auto; display: block; }
 
     .person-name {
       font-family: 'Sora', system-ui, sans-serif;
       font-weight: 800;
-      font-size: 56px;
+      font-size: 54px;
       line-height: 1.02;
       letter-spacing: -0.035em;
       color: #22182C;
       margin-bottom: 12px;
     }
 
-    .person-role {
-      font-size: 25px;
+    .person-claim {
+      font-size: 24px;
       line-height: 1.35;
       color: #554A61;
       max-width: 720px;
@@ -68,37 +68,41 @@
     .pillar-item { display: inline-flex; align-items: center; gap: 8px; }
     .dot { width: 7px; height: 7px; display: inline-block; }
 
-    .photo-panel {
+    .instrument-panel {
       position: relative;
       width: 540px;
       height: 500px;
-      overflow: hidden;
       background: #22182C;
+      padding: 44px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F7F6F2;
     }
 
-    .photo-panel img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Fira Code', ui-monospace, monospace;
+      font-size: 13px;
+      color: rgba(247, 246, 242, 0.62);
     }
 
-    .photo-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(34, 24, 44, 0.84) 0%, transparent 48%);
+    .panel-emblem {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .photo-caption {
-      position: absolute;
-      left: 28px;
-      right: 28px;
-      bottom: 24px;
+    .panel-emblem img { width: 248px; height: 248px; display: block; }
+
+    .panel-bottom {
       display: flex;
       justify-content: space-between;
       font-family: 'Fira Code', ui-monospace, monospace;
       font-size: 14px;
-      color: rgba(247, 246, 242, 0.88);
+      color: rgba(247, 246, 242, 0.86);
     }
 
     .spectrum-edge {
@@ -115,7 +119,7 @@
       <img class="wordmark" src="../trmk-brand-kit/trmk-wordmark-branching-k.svg" alt="TRMK" />
       <div>
         <h1 class="person-name">Tobias R.M.K. Meyer</h1>
-        <p class="person-role">Grüne CI-Pipelines messen keine Watt. Edge ML für Biodiversität, Low-Power-Hardware &amp; Agentic AI.</p>
+        <p class="person-claim">Built on years of low-power embedded experience — creating new ideas from real-world constraints.</p>
       </div>
       <div class="pillar-legend">
         <span class="pillar-item" style="color:#9E6B00;"><span class="dot" style="background:#FFB703"></span>HARDWARE &amp; POWER</span>
@@ -123,11 +127,16 @@
         <span class="pillar-item" style="color:#0077E6;"><span class="dot" style="background:#0077E6"></span>AGENTIC AI</span>
       </div>
     </div>
-    <div class="photo-panel">
-      <img src="../assets/photo-bench-pcb.png" alt="Custom embedded PCB under oscilloscope probe on ESD mat" />
-      <div class="photo-scrim"></div>
-      <div class="photo-caption">
+    <div class="instrument-panel">
+      <div class="panel-top">
         <span>FIELD &amp; BENCH NOTES</span>
+        <span>MUNICH</span>
+      </div>
+      <div class="panel-emblem">
+        <img src="../trmk-brand-kit/trmk-bga-spectrogram-emblem.svg" alt="TRMK BGA to Spectrogram Emblem" />
+      </div>
+      <div class="panel-bottom">
+        <span>LOW-POWER CRAFT</span>
         <span>TRMK.DE</span>
       </div>
       <div class="spectrum-edge"></div>

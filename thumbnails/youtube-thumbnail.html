@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, initial-scale=1.0" />
-  <title>TRMK · YouTube Thumbnail Template (S+ Honest Bench Spoiler)</title>
+  <title>TRMK · YouTube Thumbnail Template (1280×720)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@800&display=swap" rel="stylesheet" />
@@ -19,34 +19,25 @@
       color: #F7F6F2;
     }
 
+    /* Drop your real bench or field photograph as background-image on .thumb:
+       background-image: url('./your-real-photo.jpg'); */
     .thumb {
       position: relative;
       width: 1280px;
       height: 720px;
+      background-color: #22182C;
+      background-size: cover;
+      background-position: center;
       overflow: hidden;
     }
 
-    /* Full-bleed real documentary photograph */
-    .bg-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 64% center;
-      display: block;
-    }
-
-    /* Neutral directional scrim: strong contrast left for type, crisp photo right */
+    /* Subtle neutral scrim when a real photo is set */
     .scrim {
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(90deg, rgba(34, 24, 44, 0.92) 0%, rgba(34, 24, 44, 0.72) 44%, rgba(34, 24, 44, 0.14) 76%, rgba(34, 24, 44, 0.06) 100%),
-        linear-gradient(to top, rgba(34, 24, 44, 0.72) 0%, transparent 38%);
+      background: linear-gradient(90deg, rgba(34, 24, 44, 0.90) 0%, rgba(34, 24, 44, 0.54) 55%, rgba(34, 24, 44, 0.14) 100%);
     }
 
-    /* Content stays strictly clear of YouTube's bottom-right timestamp zone */
     .stage {
       position: relative;
       z-index: 2;
@@ -65,25 +56,14 @@
       font-family: 'Fira Code', ui-monospace, monospace;
       font-size: 20px;
       letter-spacing: 0.05em;
-      color: rgba(247, 246, 242, 0.86);
+      color: rgba(247, 246, 242, 0.84);
     }
 
-    .hud-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .hud-left { display: inline-flex; align-items: center; gap: 12px; }
+    .sig-dot { width: 10px; height: 10px; background: #00A859; display: inline-block; }
 
-    .sig-dot {
-      width: 10px;
-      height: 10px;
-      background: #00A859;
-      display: inline-block;
-    }
-
-    /* Hero Hook: Huge numeric anchor + crisp 3-word headline, NO confining box */
     .hero-block {
-      max-width: 720px;
+      max-width: 780px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -101,14 +81,14 @@
     .headline {
       font-family: 'Sora', system-ui, sans-serif;
       font-weight: 800;
-      font-size: 74px;
+      font-size: 72px;
       line-height: 0.98;
       letter-spacing: -0.035em;
       color: #F7F6F2;
       text-transform: uppercase;
     }
 
-    /* Bottom-left only — bottom-right 260x84px kept clean for YouTube duration badge */
+    /* Bottom-left only — bottom-right 260×84px stays clear for YouTube timestamp */
     .bottom-left {
       max-width: 680px;
       display: flex;
@@ -119,7 +99,7 @@
     .meta-line {
       font-family: 'Fira Code', ui-monospace, monospace;
       font-size: 20px;
-      color: rgba(247, 246, 242, 0.84);
+      color: rgba(247, 246, 242, 0.82);
       letter-spacing: 0.03em;
     }
 
@@ -132,9 +112,7 @@
 </head>
 <body>
   <div class="thumb">
-    <img class="bg-photo" src="../assets/photo-forest-node.png" alt="Autonomous bioacoustic sensor mounted on mossy beech bark" />
     <div class="scrim"></div>
-
     <div class="stage">
       <div class="hud-top">
         <span class="hud-left"><span class="sig-dot"></span>TRMK // FIELD NOTES</span>
@@ -143,7 +121,7 @@
 
       <div class="hero-block">
         <div class="metric-hook">2.03 µA</div>
-        <h1 class="headline">EDGE ML<br />IM WALD</h1>
+        <h1 class="headline">EDGE ML<br />IN THE WOODS</h1>
       </div>
 
       <div class="bottom-left">

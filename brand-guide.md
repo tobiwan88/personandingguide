@@ -1,80 +1,80 @@
 # TRMK Brand Guide & Design System (V2)
 
-Single Source of Truth für **TRMK** (`trmk.de`, YouTube, Talks, Slides, Web-Projekte und Agentic-AI-Workflows).  
-Markenleitfaden für Menschen und verbindliche Anti-Slop-Spezifikation für KI-Agents.
+Single Source of Truth for **TRMK** (`trmk.de`, YouTube, talks, slides, web projects, and agentic AI workflows).  
+Default language: **English** (body copy may switch to German when needed; telemetry tags, pin labels, and diagram keys are always English/Uppercase).
 
 ---
 
-## 1. Wer hinter TRMK steckt
+## 1. Who Is Behind TRMK
 
-**Tobias R.M.K. Meyer** arbeitet dort, wo Bits auf Biologie und Batteriekapazität treffen. Zwischen Oszilloskop, Mikrocontroller-Schlafströmen und Feldaufnahmen im Wald entwickelt er Edge-ML-Systeme für Biodiversität und Bioakustik – Sensorik, die draußen monatelang autark lauscht, Arten erkennt und nur das Nötigste funkt.
+**Tobias R.M.K. Meyer** builds where bits meet biology and battery budgets. Built on years of low-power embedded experience — from energy-harvesting devices and industrial sensors to autonomous forest bioacoustics — he turns hard physical constraints into new ideas.
 
-Gleichzeitig dokumentiert er ungeschönt den Wandel der eigenen Software- und Hardware-Entwicklung: weg vom naiven „Just build it with AI“-Prompting hin zu Agentic-AI-Workflows, die in mehreren echten Anläufen aufgebaut, verworfen, gemessen und mit echter Hardware verdrahtet werden. Kein Hochglanz-Marketing, sondern Notizen aus der Werkbank und dem Gelände.
+Between oscilloscope probes, microamp sleep budgets, and field deployments, he also documents the honest reality of modern AI-assisted engineering: moving past one-shot hype toward iterative agentic workflows that are wired to real hardware and verified against real measurements. No glossy marketing — just field and bench notes.
 
----
-
-## 2. Manifesto: Biodiversity, Edge ML & Agentic AI
-
-In der Cloud ist Rechenleistung billig. Im Wald kostet jedes Milliwatt Batterielebensdauer, Gewicht und Wartung.
-
-Wer Biodiversität messen will, kann kein Rechenzentrum an einen Baum nageln. Bioakustische Sensoren und Edge-ML-Modelle müssen auf winzigen Mikrocontrollern laufen – bei `2 µA` Schlafstrom, wechselndem Wetter und begrenztem Speicher. Genau diese harten physikalischen Grenzen sind der Kern von TRMK: **Limits sind der Ort, an dem kreative Ingenieurslösungen entstehen.**
-
-Dasselbe Prinzip gilt für den Einsatz von KI in der Entwicklung. Ein Prompt, fertiges Produkt – das stößt bei echter Hardware sofort an Grenzen. Ein Agent kann zwar in Sekunden Firmware schreiben, merkt aber nicht, wenn ein Interrupt den Deep-Sleep blockiert. Erst über viele iterative Versuche hinweg entsteht belastbare Agentic AI: Agents, die nicht nur Code generieren, sondern gegen echte Messgeräte, Power-Profiler und Spektrogramme prüfen.
-
-Bei TRMK zählen keine ungetesteten KI-Versprechen und keine grünen CI-Häkchen ohne Messwert. **Grüne CI-Pipelines messen keine Watt – und kein Vogelgesang wartet auf einen Cloud-Roundtrip.**
+### Core Positioning & Claim
+- **Primary Claim:** *Built on years of low-power embedded experience — creating new ideas from real-world constraints.*
+- **Short Tagline:** *Low-power embedded craft. Turning constraints into ideas.*
+- **Manifesto Hook:** *Green CI pipelines don't measure watts.*
 
 ---
 
-## 3. Die drei TRMK-Säulen & Tonalität
+## 2. Manifesto: Constraints, Craft & Real Measurements
 
-| Säule & Farbe | Fokus | Typische Fragestellung & Ton |
+In the cloud, compute is cheap. In the forest — or on a 300-gram robot — every milliwatt, gram, and byte costs battery life, torque, or reliability.
+
+You can't nail a data center to a tree. Bioacoustic sensors and edge-ML models have to run on tiny microcontrollers at `2 µA` sleep current, in rain, cold, and tight SRAM budgets. Those physical limits are the core of TRMK: **limits are where creative engineering begins.**
+
+The same rule applies to AI in engineering. One prompt, finished product breaks the moment it meets real hardware. An agent can write firmware in seconds and still miss the interrupt blocking deep sleep. Useful agentic workflows emerge only through honest iteration — agents checked against real power profilers, schematics, and spectrograms.
+
+At TRMK, untested AI promises and green CI checkmarks without a measurement don't count. **Green CI pipelines don't measure watts — and no birdsong waits for a cloud roundtrip.**
+
+---
+
+## 3. The Three TRMK Pillars & Voice
+
+| Pillar & Signal Color | Focus | Typical Question & Tone |
 | :--- | :--- | :--- |
-| **01 · Hardware & Power**<br>Marigold `#FFB703` (Text: `#9E6B00`) | Ultra-Low-Power, PCB-Design, LiPo/Solar, Energiebudgets | „Wie drücken wir den Ruhestrom von 45 µA auf 1,8 µA, bevor der Akku im Winter einbricht?“ |
-| **02 · Biodiversity & Edge ML**<br>Emerald `#00A859` | Bioakustik, Spektrogramme, Modell-Quantisierung (`INT8`), Feld-Deployments | „Läuft das Audio-Modell direkt auf dem Cortex-M, und was passiert bei Regen und Windrauschen?“ |
-| **03 · Agentic AI & Workflows**<br>Cobalt `#0077E6` | Robuste Agent-Loops, Hardware-in-the-Loop-Tests, echte Review-Runden | „Was nach vier gescheiterten Agent-Setups übrig blieb – und wie der Agent jetzt selbst Strom misst.“ |
+| **01 · Hardware & Power**<br>Marigold `#FFB703` (Text: `#9E6B00`) | Ultra-low-power, PCB design, LiPo/solar, thermal & weight budgets | “How do we push sleep current from 45 µA down to 2 µA before winter drains the cell?” |
+| **02 · Biodiversity & Edge ML**<br>Emerald `#00A859` | Bioacoustics, spectrograms, `INT8` quantization, autonomous field nodes | “Does the audio model run directly on Cortex-M — and what happens in wind and rain?” |
+| **03 · Agentic AI & Workflows**<br>Cobalt `#0077E6` | Iterative agent loops, hardware-in-the-loop testing, multi-model reviews | “What survived four failed agent setups — and how the loop verifies real measurements.” |
 
-### Sprach-Regeln
-
-- **Prozess statt fertige Illusion:** Iterationen und Fehlschläge ehrlich zeigen („Versuch 1–4 sind daran gescheitert, dass…“).
-- **Biologie trifft Bit-Breite:** Fachbegriffe aus Ökologie/Bioakustik (Artenvielfalt, Rufmuster, Ruf-Dichte) stehen selbstverständlich neben Hardware-Metriken (`kHz`, `INT8`, `mWh`, `SRAM`, `µA`).
-- **Messwert vor Meinung:** Behauptungen über Firmware, Modelle oder Agents werden mit echten Messwerten, Spektrogrammen oder Logs belegt.
-- **Sprach-Trennung:** Fließtext auf Deutsch oder Englisch je nach Kontext; Telemetrie-Tags, Pin-Labels und Diagramm-Keys immer einheitlich Englisch/Uppercase (`SLEEP_UA`, `CONF: 0.94`, `ITER_04`).
+### Voice Rules
+- **Process over polished illusion:** Show real iterations and failures (`ITER_01 -> ITER_04`).
+- **Biology meets bit-width:** Ecology/bioacoustics terms sit naturally beside hardware metrics (`kHz`, `INT8`, `mWh`, `SRAM`, `µA`).
+- **Measurement over opinion:** Back every claim about firmware, models, or agents with real traces, logs, or numbers.
+- **Language:** Default **English**; telemetry tags, pin labels, and diagram keys always English/Uppercase (`SLEEP_UA`, `CONF: 0.94`, `ITER_04`).
 
 ---
 
-## 4. Verbindliches Design-System & Anti-Slop-Architektur
+## 4. Design System & Anti-Slop Architecture
 
-### A. Farbsystem (Geschlossenes 3-Signalfarben-System, STRICT)
+### A. Closed 3-Signal Color System (STRICT)
+- **Ratio:** 90% neutral (`#F7F6F2`, `#FFFFFF`, `#22182C`), max 10% signal color, max 1 primary pillar color per module/section.
+- **Marigold Contrast Rule (STRICT):** NEVER use `#FFB703` as text or a `1px` line on light surfaces (`#F7F6F2`/`#FFFFFF`). Always use `hardware_power_text: #9E6B00` for light-surface text labels. Reserve `#FFB703` for fills, bars, nodes, or dark-surface callouts.
+- **Only Allowed Gradient:** `linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%)` — reserved strictly for spectrograms, telemetry plots, brand marks, and `2px–3px` accent rules.
 
-- **Dosierung:** 90 % neutral (`#F7F6F2`, `#FFFFFF`, `#22182C`), max. 10 % Signalfarbe, max. 1 primäre Säulenfarbe pro Modul/Sektion.
-- **Marigold-Kontrast-Regel (STRICT):** `#FFB703` **NIEMALS** als Textfarbe oder `1px`-Linie auf hellem Grund (`#F7F6F2`/`#FFFFFF`) verwenden. Für Text-Labels der Säule 01 immer `hardware_power_text: #9E6B00` nutzen. `#FFB703` nur für Flächen, Balken, Nodes oder Badges mit `#22182C`-Text.
-- **Einziger erlaubter Gradient:** `linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%)` — reserviert ausschließlich für Spektrogramme, Telemetrie-Plots, Brand-Marks und feine `2px`-Trennlinien.
-
-### B. Typografie
-
+### B. Typography
 - **Display / Headlines:** `'Sora', system-ui, sans-serif` (`800`, `letter-spacing: -0.03em`)
 - **Body:** `'IBM Plex Sans', system-ui, sans-serif`
-- **Code / Telemetrie / Labels:** `'Fira Code', ui-monospace, monospace` (mit Ligaturen `->`, `!=`, `>=`)
+- **Code / Telemetry / Labels:** `'Fira Code', ui-monospace, monospace` (with ligatures `->`, `!=`, `>=`)
 
-### C. Anti-Boring & Layout-Regeln (Web, Guide, Previews)
-
-- **Domain-Metapher statt SaaS-Template:** Gestalte Interfaces wie ein präzises Werkzeug, Field-Manual oder Labor-Instrument (Oszilloskop / PCB-Silkscreen / Messprotokoll).
-- **Proof-of-Work UI:** Ersetze statische Feature-Listen wo möglich durch kleine, funktionale Interaktionen (Live-Rechner, Zustands-Toggle, Filter, Daten-Trace) statt rein dekorativer Animationen.
-- **KEINE 3-Spalten-SaaS-Feature-Karten unter dem Hero.** Nutze stattdessen ein asymmetrisches Editorial-Grid (`1fr / 2fr` oder `5 / 7`), klare Sektions-Marker (`§ 01`, `01 //`), offene Trennlinien (`1px solid rgba(34, 24, 44, 0.14)`) und großzügigen Weißraum.
-- **KEINE Box-in-Box-Verschachtelungen und KEINE gerahmten Tag-Pills.** Maximal 1 Rahmen-Ebene (`0px`–`4px`); im Zweifel Rahmen weglassen, Typografie direkt auf den Canvas setzen und Status/Kategorien als bare `Fira Code`-Labels mit `6px`-Farbpunkt darstellen.
-- **Typografische Anker statt KPI-Kästchen:** Echte Messwerte (`2.03 µA`, `103 °C`, `38 KB`) groß und frei (`64px+`) direkt auf den Canvas setzen statt in kleine graue Kästchen.
-- **Kontrast-Rhythmus:** Wechsel zwischen offenen hellen Editorial-Sektionen (`#F7F6F2`), vollflächigen Kontrast-Sektionen (`#22182C` für Messdaten/Code/Agent-Logs) und Vollbild-Foto-Bereichen.
-- **Punktraster-Pattern (optional, subtil):** `radial-gradient(rgba(34, 24, 44, 0.14) 1px, transparent 1px)` mit `background-size: 24px 24px`.
+### C. Anti-Boring & Layout Rules (Web, Guide, Previews)
+- **Domain Metaphor over SaaS Template:** Design like a precision instrument, field manual, or PCB silkscreen — never a generic SaaS landing page.
+- **Proof-of-Work UI:** Replace static feature lists with small functional interactions (live calculator, state toggle, real trace) rather than decorative motion.
+- **NO 3-column SaaS feature cards under the hero.** Use asymmetric editorial grids (`1fr / 2fr` or `5 / 7`), clear section markers (`§ 01`, `01 //`), `1px` hairlines, and generous negative space.
+- **NO box-in-box nesting and NO bordered pill badges.** Max 1 border level (`0px–4px`); when in doubt, drop borders and use bare `Fira Code` labels with a `6px` signal square.
+- **Typographic Anchors over KPI Boxes:** Set real numbers (`2.03 µA`, `103 °C`, `38 KB`) large and free (`64px+`) directly on the canvas.
+- **Contrast Rhythm:** Alternate open light editorial (`#F7F6F2`), full-width dark instrument sections (`#22182C`), and real full-bleed photography.
+- **Dot Grid (optional, subtle):** `radial-gradient(rgba(34, 24, 44, 0.14) 1px, transparent 1px)` at `24px 24px`.
 
 ### D. TRMK Anti-Slop Rules (STRICT)
+- **NO** purple/pink/cyan neon gradients, glow effects, or glassmorphism.
+- **NO** rounded SaaS cards (`rounded-xl` / `rounded-2xl` / `18px`), **NO** bordered pill badges, **NO** drop shadows (`shadow-lg`).
+- **NO** stock or AI-generated placeholder photos masquerading as real hardware/field work — use flat `#22182C` or clean instrument graphics until your own real photograph drops in.
+- **NO** standard emojis as UI icons (use `1.5px` stroke icons, typographic marks `→`, `●`, `×`, registration marks `+`, or BGA nodes).
+- **NO** AI buzzword clichés (“Elevate”, “Unleash”, “Revolutionize”, “Seamless”, “Next-Gen”, “Vibe-Coding”).
 
-- **KEINE** lila/pink/cyan Neon-Gradients, Glow-Effekte oder Glassmorphismus-Overkill (Verläufe nutzen ausschließlich `Marigold #FFB703 -> Emerald #00A859 -> Cobalt #0077E6`).
-- **KEINE** abgerundeten SaaS-Karten (`rounded-xl` / `rounded-2xl` / `18px`), **KEINE** gerahmten Pill-Badges und **KEINE** Drop-Shadows (`shadow-lg`).
-- **KEINE** Standard-Emojis als UI-Icons (nutze lineare `1.5px`-Vektor-Icons wie Lucide/Phosphor, typografische Zeichen `→`, `●`, `×`, Passermarken `+` oder BGA-Nodes).
-- **KEINE** generischen AI-Floskeln („Elevate“, „Unleash“, „Revolutionize“, „Seamless“, „Next-Gen“, „Vibe-Coding“).
-- **KEINE** dunklen „Hacker-Terminal“-Hintergründe als Standard; Basis ist immer der helle Tageslicht-Canvas (`#F7F6F2`), mit `#22182C` gezielt als Messgerät-/Code-Kontrast.
-
-### E. Semantische Design-Tokens
+### E. Semantic Design Tokens
 
 ```json
 {
@@ -113,38 +113,30 @@ Bei TRMK zählen keine ungetesteten KI-Versprechen und keine grünen CI-Häkchen
 
 ---
 
-## 5. S+ No-Card Keynote-Architektur (`presentation/`)
+## 5. S+ No-Card Keynote Architecture (`presentation/`)
 
-- **STRICT NO-CARD POLICY:** Keine weißen Boxen, keine KPI-Karten, keine umrahmten Bullet-Listen auf Folien. Maximal 1 Kernaussage (≤ 25 Wörter Fließtext) pro Folie.
-- **Kontrast-Dramaturgie:** Niemals mehr als 2 helle Folien hintereinander. Wechsel zwischen Vollbild-Foto, hellem Editorial (`#F7F6F2`) und dunklem Messgerät-Modus (`#22182C`).
-- **5 verbindliche Slide-Archetypen:**
-  1. **Full-Bleed Reality:** 100 % randloses Vollbild-Foto + weicher Scrim (`linear-gradient(to top, rgba(34,24,44,0.85), transparent)`), große `Sora 800`-Headline und feines `Fira Code`-HUD.
-  2. **Monumental Metric:** Gigantische Kennzahl (`140–220px`, animierter Zustandswechsel z. B. `103 °C -> 38 °C` oder `2.03 µA`) frei auf dem Canvas + genau 1 Satz Kontext.
-  3. **Live Scope / Real Trace:** Dunkler `#22182C`-Canvas wie ein echtes Messgerät (PPK2-Stromkurve / Spektrogramm), SVG `stroke-dashoffset`-Zeichnung + präzise `PEAK`/`SLEEP`-Callouts.
-  4. **Animated System Trace:** Offenes SVG-Diagramm (Leiterbahn-Optik / `CODE -> FLASH -> MEASURE -> FIX`) mit animierten Signal-Impulsen (`<animateMotion>`) und Fragment-Steps (`ArrowRight`/`ArrowLeft`).
-  5. **Hard Split (50 / 50):** Eine Hälfte 100 % randloses Foto ohne Margin/Border, andere Hälfte ruhiger `#F7F6F2`-Editorial-Raum mit einer starken These.
-- **Animation = Signalfluss:** Technisch-präzises Easing (`cubic-bezier(0.22, 1, 0.36, 1)`), keine Bounce- oder Zoom-Effekte.
-
----
-
-## 6. Foto-, Visual- & Thumbnail-Konzept
-
-Formel: **Vollflächiges physisches Foto + Scrim + freie Typografie + echtes Telemetrie-Overlay**.
-
-- **Biodiversity × Edge ML (Feld-Motive):** Nahaufnahmen von wetterfesten Sensor-Knoten an Baumrinde oder im Moos + eingeblendetes 3-Farben-Spektrogramm (`#FFB703 -> #00A859 -> #0077E6`) und `Fira Code`-Labels (`CONF: 0.94 // PARUS_MAJOR`, `RAM: 38 KB // INT8`).
-- **Werkbank × Agentic AI (Labor-Motive):** Makro/Top-Down von Platine, Messspitzen oder Wärmebild + echter Agent-Loop (`AGENT_ITER_04 -> FLASH -> MEASURE_UA -> PASS`).
-- **YouTube-Thumbnails („Honest Bench Spoiler“):**
-  - **Basis:** Vollflächiges Foto/Makro/Wärmebild mit gezieltem Scrim (kein steriler weißer Split-Screen).
-  - **Oben links:** Ehrliches `Fira Code`-Telemetrie-Label (`2.03 µA // EDGE ML IM WALD` oder `ITER_04 // AGENT + OSZI`).
-  - **Headline:** Große, freie `Sora 800`-Headline (max. 4 Wörter, **ohne** einsperrenden Kasten).
-  - **Overlay:** Echte Messkurve oder Spektrogramm im 3-Farben-Spektrum.
+- **STRICT NO-CARD POLICY:** No white boxes, no KPI cards, no bordered bullet lists. Max 1 core idea (≤ 25 words body copy) per slide.
+- **Contrast Rhythm:** Never more than 2 light slides in a row. Alternate full-bleed real photo, light editorial (`#F7F6F2`), and dark instrument (`#22182C`).
+- **5 Slide Archetypes:**
+  1. **Full-Bleed Reality** — Edge-to-edge real photo + directional scrim + free `Sora 800` headline + minimal `Fira Code` HUD.
+  2. **Monumental Metric** — Giant number (`200–250px`, state change `103 °C -> 38 °C`) + asymmetric editorial context column.
+  3. **Live Scope / Real Trace** — Dark `#22182C` PPK2 log-scale instrument with real graticule, cursors (`Δt`), and data-anchored callouts.
+  4. **Animated System Trace** — Open 45°-mitered PCB silkscreen SVG (`U1..U4`) with `<animateMotion>` pulses + bare step-by-step agent log.
+  5. **Hard Split (50 / 50)** — 50% edge-to-edge real photo + 50% calm `#F7F6F2` editorial space.
 
 ---
 
-## 7. Marken-Assets & wiederverwendbare Templates
+## 6. Photo & Thumbnail Formula
+
+Formula: **Your own real photo + neutral directional scrim + free `Sora 800` headline (no box) + honest `Fira Code` telemetry**.  
+Keep the bottom-right `260×84px` clear on YouTube thumbnails for the duration badge.
+
+---
+
+## 7. Assets & Reusable Templates
 
 - `trmk-brand-kit/` — [Branching K Wordmark](trmk-brand-kit/trmk-wordmark-branching-k.svg), [BGA-to-Spectrogram Emblem](trmk-brand-kit/trmk-bga-spectrogram-emblem.svg), [Chip-Waveform Icon](trmk-brand-kit/trmk-chip-waveform-icon.svg)
-- `banners/` — Social-Banner-Templates (X/Twitter, LinkedIn)
-- `thumbnails/` — YouTube-Thumbnail-Template („Honest Bench Spoiler“)
-- `stickers/` — Sticker-SVGs und Druckbögen
-- `presentation/` — S+ No-Card Slide-Deck-Template ([Details](presentation/README.md))
+- `banners/` — Social masthead templates (LinkedIn, X/Twitter)
+- `thumbnails/` — YouTube thumbnail template
+- `stickers/` — Sticker SVGs & print sheets
+- `presentation/` — S+ No-Card slide deck template ([details](presentation/README.md))

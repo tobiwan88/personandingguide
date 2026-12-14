@@ -1,22 +1,22 @@
 # TRMK · S+ No-Card Presentation Template (`1920×1080`)
 
-Keynote-Architektur für technische Talks ohne Karten-Slop.
+Keynote architecture for technical talks — zero SaaS card slop, English default.
 
-## Regeln (STRICT)
-- **No-Card Policy:** Keine weißen Boxen, keine KPI-Karten, keine umrahmten Bullet-Listen. Maximal 1 Kernaussage (≤ 25 Wörter Fließtext) pro Folie.
-- **Kontrast-Dramaturgie:** Niemals mehr als 2 helle Folien hintereinander. Wechsel zwischen Vollbild-Foto, hellem Editorial (`#F7F6F2`) und dunklem Messgerät-Modus (`#22182C`).
-- **Animation = Signalfluss:** Technisch-präzises Easing (`cubic-bezier(0.22, 1, 0.36, 1)`), keine Bounce- oder Zoom-Effekte.
+## Rules (STRICT)
+- **No-Card Policy:** No white boxes, no KPI cards, no bordered bullet lists. Max 1 core idea (≤ 25 words body copy) per slide.
+- **Contrast Rhythm:** Never more than 2 light slides in a row. Alternate real full-bleed photography, light editorial (`#F7F6F2`), and dark instrument mode (`#22182C`).
+- **Animation = Signal Flow:** Crisp technical easing (`cubic-bezier(0.22, 1, 0.36, 1)`), no playful bounce or zoom effects.
 
-## Die 5 Slide-Archetypen
-1. **Full-Bleed Reality** — Randloses Vollbild-Foto + weicher Scrim (`linear-gradient(to top, rgba(34,24,44,0.85), transparent)`), große `Sora 800`-Headline und `Fira Code`-HUD.
-2. **Monumental Metric** — Gigantische Kennzahl (`160–200px`, animierter Zustandswechsel `103 °C -> 38 °C` per Fragment-Step) frei auf dem Canvas + 1 Satz Kontext.
-3. **Live Scope / Real Trace** — Dunkler `#22182C`-Messgerät-Canvas mit PPK2-Stromkurve aus JSON-Datenarray, SVG `stroke-dashoffset`-Zeichnung und `PEAK`/`SLEEP`-Callouts.
-4. **Animated System Trace** — Offenes PCB-Leiterbahn-SVG (`CODE -> FLASH -> MEASURE -> FIX`) mit animierten `<animateMotion>`-Signalimpulsen und Fragment-Steps (`opacity: 0.2` für inaktive Pfade).
-5. **Hard Split (50 / 50)** — 50 % randloses Foto ohne Margin/Border + 50 % ruhiger `#F7F6F2`-Editorial-Raum mit einer starken These.
+## The 5 Slide Archetypes
+1. **Full-Bleed Reality** — Edge-to-edge real photo + directional scrim + free `Sora 800` headline + minimal `Fira Code` HUD.
+2. **Monumental Metric** — Giant number (`250px`, state change `103 °C -> 38 °C` on fragment step) + asymmetric right-hand spec column.
+3. **Live Scope / Real Trace** — Dark `#22182C` PPK2 log-scale instrument with real 5-decade graticule, `Δt 212 ms` cursors, and data-anchored callouts.
+4. **Animated System Trace** — Open 45°-mitered Cobalt PCB silkscreen SVG (`U1`–`U4`) with `<animateMotion>` signal pulses + bare step-by-step agent iteration log.
+5. **Hard Split (50 / 50)** — 50% edge-to-edge real photo + 50% calm `#F7F6F2` editorial space.
 
-## Steuerung
-| Taste | Aktion |
+## Controls
+| Key | Action |
 | :--- | :--- |
-| `ArrowRight` / `Space` | Nächster Fragment-Step oder nächste Folie |
-| `ArrowLeft` | Vorheriger Fragment-Step oder vorherige Folie |
-| `Home` / `End` | Erste / letzte Folie |
+| `ArrowRight` / `Space` | Next fragment step or slide |
+| `ArrowLeft` | Previous fragment step or slide |
+| `Home` / `End` | First / last slide |
