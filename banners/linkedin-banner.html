@@ -1,258 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <title>TRMK · LinkedIn Banner (1584×396)</title>
+  <meta name="viewport" content="width=1584, initial-scale=1.0" />
+  <title>TRMK · LinkedIn Banner (1584×396 · S+ Personal Masthead)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
+    body {
       width: 1584px;
       height: 396px;
       overflow: hidden;
       background: #F7F6F2;
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
       color: #22182C;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
     }
 
     .canvas {
       position: relative;
       width: 1584px;
       height: 396px;
-      background:
-        radial-gradient(580px 340px at 88% 20%, rgba(0, 119, 230, 0.14), transparent 70%),
-        radial-gradient(500px 320px at 18% 85%, rgba(255, 183, 3, 0.16), transparent 70%),
-        #F7F6F2;
-      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1110px 474px;
+      background-color: #F7F6F2;
+      background-image: radial-gradient(rgba(34, 24, 44, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
-    .dot-grid {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(34, 24, 44, 0.085) 1.25px, transparent 1.25px);
-      background-size: 26px 26px;
-      mask-image: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0.45) 100%);
-      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0.45) 100%);
-      pointer-events: none;
-    }
-
-    .wave-bg {
-      position: absolute;
-      inset: 0;
-      width: 1584px;
-      height: 396px;
-      pointer-events: none;
-    }
-
-    /* LinkedIn Safe Zone: keep bottom-left (x: 0..290) clear for profile avatar */
-    .content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      padding: 36px 68px 36px 310px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-    }
-
-    /* Subtle decorative chip icon in top-left safe area */
-    .corner-chip {
-      position: absolute;
-      top: 34px;
-      left: 56px;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      opacity: 0.92;
-    }
-
-    .corner-chip img {
-      width: 52px;
-      height: 52px;
-      display: block;
-    }
-
-    .corner-label {
-      font-family: 'Fira Code', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: #554A61;
-      letter-spacing: 0.06em;
-    }
-
-    .center-col {
+    /* Avatar-safe zone: x 0..340 kept completely clear */
+    .identity {
+      padding: 40px 48px 36px 356px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       align-items: flex-start;
-      max-width: 720px;
-    }
-
-    .eyebrow-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(34, 24, 44, 0.14);
-      font-family: 'Fira Code', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #22182C;
-      box-shadow: 0 2px 8px rgba(34, 24, 44, 0.04);
-    }
-
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #00A859;
-      box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.2);
+      border-right: 1px solid rgba(34, 24, 44, 0.16);
     }
 
     .wordmark {
-      height: 74px;
+      height: 44px;
       width: auto;
       display: block;
-      margin-bottom: 12px;
     }
 
-    .tagline {
-      font-family: 'Sora', sans-serif;
-      font-size: 27px;
-      font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      color: #22182C;
-      margin-bottom: 10px;
-    }
-
-    .tagline .grad {
-      background: linear-gradient(120deg, #FFB703 0%, #00A859 52%, #0077E6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .subline {
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 500;
-      color: #554A61;
-    }
-
-    .right-col {
+    .copy-block {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .person-name {
+      font-family: 'Sora', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #22182C;
+    }
+
+    .person-role {
+      font-size: 23px;
+      line-height: 1.3;
+      color: #554A61;
+      max-width: 660px;
+    }
+
+    .pillar-legend {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-family: 'Fira Code', ui-monospace, monospace;
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pillar-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      display: inline-block;
       flex-shrink: 0;
     }
 
-    .emblem-card {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(34, 24, 44, 0.12);
-      border-radius: 20px;
-      padding: 20px 24px;
-      box-shadow: 0 16px 38px rgba(34, 24, 44, 0.08);
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+    .photo-panel {
+      position: relative;
+      width: 474px;
+      height: 396px;
+      overflow: hidden;
+      background: #22182C;
     }
 
-    .emblem-svg {
-      width: 280px;
-      height: auto;
+    .photo-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       display: block;
     }
 
-    .telemetry-bar {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #22182C;
-      color: #F7F6F2;
-      font-family: 'Fira Code', monospace;
-      font-size: 12px;
-      font-weight: 500;
+    .photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(34, 24, 44, 0.84) 0%, rgba(34, 24, 44, 0.08) 46%, transparent 100%);
     }
 
-    .telemetry-val { color: #FFB703; font-weight: 600; }
-    .telemetry-arrow { color: #0077E6; }
+    .photo-caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Fira Code', ui-monospace, monospace;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: rgba(247, 246, 242, 0.88);
+    }
+
+    .spectrum-edge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%);
+    }
   </style>
 </head>
 <body>
   <div class="canvas">
-    <div class="dot-grid"></div>
+    <div class="identity">
+      <img class="wordmark" src="../trmk-brand-kit/trmk-wordmark-branching-k.svg" alt="TRMK" />
 
-    <!-- Flowing Alpine Signal Pop wave ribbon -->
-    <svg class="wave-bg" viewBox="0 0 1584 396" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="ribbonGrad" x1="0" y1="340" x2="1584" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FFB703" stop-opacity="0.82"/>
-          <stop offset="48%" stop-color="#00A859" stop-opacity="0.72"/>
-          <stop offset="100%" stop-color="#0077E6" stop-opacity="0.78"/>
-        </linearGradient>
-        <filter id="ribbonBlur" x="-10%" y="-20%" width="120%" height="140%">
-          <feGaussianBlur stdDeviation="14"/>
-        </filter>
-      </defs>
-      <path d="M -80 355 C 280 265, 520 390, 880 270 C 1160 175, 1340 90, 1650 40"
-            stroke="url(#ribbonGrad)" stroke-width="50" stroke-linecap="round" filter="url(#ribbonBlur)" opacity="0.52"/>
-      <path d="M -80 362 C 280 272, 520 397, 880 277 C 1160 182, 1340 97, 1650 47"
-            stroke="url(#ribbonGrad)" stroke-width="15" stroke-linecap="round" opacity="0.48"/>
-    </svg>
+      <div class="copy-block">
+        <h1 class="person-name">Tobias R.M.K. Meyer</h1>
+        <p class="person-role">Edge ML für Biodiversität, Low-Power-Hardware &amp; belastbare Agentic-AI-Workflows.</p>
+      </div>
 
-    <div class="corner-chip">
-      <img src="../trmk-brand-kit/trmk-chip-waveform-icon.svg" alt="TRMK Chip" />
-      <div class="corner-label">ALPINE SIGNAL POP</div>
+      <div class="pillar-legend">
+        <span class="pillar-item" style="color:#9E6B00;"><span class="dot" style="background:#FFB703"></span>HARDWARE &amp; POWER</span>
+        <span class="pillar-item" style="color:#00A859;"><span class="dot" style="background:#00A859"></span>BIODIVERSITY</span>
+        <span class="pillar-item" style="color:#0077E6;"><span class="dot" style="background:#0077E6"></span>AGENTIC AI</span>
+      </div>
     </div>
 
-    <div class="content">
-      <div class="center-col">
-        <div class="eyebrow-row">
-          <span class="pill"><span class="pill-dot"></span>EMBEDDED × AI</span>
-          <span class="pill">EDGE AI + HARDWARE</span>
-        </div>
-
-        <img class="wordmark" src="../trmk-brand-kit/trmk-wordmark-branching-k.svg" alt="TRMK" />
-
-        <div class="tagline">
-          Constraint-Native Systems, <span class="grad">Bright &amp; Alive.</span>
-        </div>
-        <div class="subline">
-          Microcontrollers · TinyML · Low-Power Telemetry · Open Hardware
-        </div>
+    <div class="photo-panel">
+      <img src="../assets/photo-forest-node.png" alt="Autonomous bioacoustic sensor node mounted on beech bark" />
+      <div class="photo-scrim"></div>
+      <div class="photo-caption">
+        <span>SLEEP 2.03 µA // INT8</span>
+        <span>TRMK.DE</span>
       </div>
-
-      <div class="right-col">
-        <div class="emblem-card">
-          <img class="emblem-svg" src="../trmk-brand-kit/trmk-bga-spectrogram-emblem.svg" alt="BGA Spectrogram" />
-          <div class="telemetry-bar">
-            <span><span class="telemetry-val">2.03 µA</span> <span class="telemetry-arrow">→</span> SIGNAL</span>
-            <span style="color: #00A859;">● LIVE</span>
-          </div>
-        </div>
-      </div>
+      <div class="spectrum-edge"></div>
     </div>
   </div>
 </body>

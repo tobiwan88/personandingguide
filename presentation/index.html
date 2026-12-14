@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRMK · S+ No-Card Keynote</title>
+  <title>TRMK · S+ Tier Keynote</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
@@ -15,152 +15,264 @@
 
       <!-- SLIDE 1: FULL-BLEED REALITY -->
       <section class="slide slide-fullbleed active" data-steps="0">
-        <div class="fb-hud mono">
+        <img class="fb-photo" src="../assets/photo-forest-node.png" alt="Autonomous bioacoustic forest sensor on beech bark" />
+
+        <div class="chrome-top mono">
           <span class="sig-label"><span class="sig-dot" style="background:#00A859"></span>TRMK // FIELD &amp; BENCH</span>
-          <span>48.1351 N // 11.5820 E</span>
+          <span style="font-size:17px;">48.1351 N // 11.5820 E</span>
         </div>
-        <div>
-          <h1 class="display fb-headline">Grüne CI-Pipelines messen keine Watt.</h1>
-          <p class="fb-sub">Biodiversity, Edge ML und Agentic AI unter echten physikalischen Grenzen.</p>
+
+        <div class="fb-body">
+          <h1 class="display fb-headline">Grüne CI-Pipelines<br />messen keine Watt.</h1>
+          <p class="fb-sub">Biodiversity, Edge ML und Agentic AI unter realen physikalischen Grenzen.</p>
+        </div>
+
+        <div class="chrome-bottom">
+          <span>TOBIAS R.M.K. MEYER // TRMK.DE</span>
+          <span>01 / 05</span>
         </div>
       </section>
 
       <!-- SLIDE 2: MONUMENTAL METRIC (Light Editorial, 1 Fragment Step: 103 °C -> 38 °C) -->
       <section class="slide surface-light slide-metric" data-steps="1">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="chrome-top">
           <span class="sig-label" style="color:#9E6B00;"><span class="sig-dot" style="background:#FFB703"></span>01 // HARDWARE &amp; POWER</span>
-          <span class="mono" id="metricStateLabel" style="font-size:20px; color:#554A61;">REV_A2 // AP2112K LDO @ 200 mA</span>
+          <span class="mono" id="metricStateLabel" style="font-size:17px; color:#554A61;">THERMAL LIMIT EXCEEDED</span>
         </div>
 
-        <div class="metric-stage">
-          <div class="metric-value" id="metricValue">103 °C</div>
-          <p class="metric-context">Erst das reale Wärmebudget zwingt die Architektur in eine belastbare Lösung.</p>
+        <div class="metric-grid">
+          <div>
+            <div class="metric-value" id="metricValue">103 °C</div>
+            <div class="metric-delta" id="metricDelta">REV_A2 // AP2112K LDO @ 200 mA</div>
+          </div>
+
+          <div class="metric-aside">
+            <p class="metric-context">Erst das reale Wärmebudget zwingt die Architektur in eine belastbare Lösung.</p>
+            <div class="metric-specs">
+              <span>TARGET_BOARD   CRABBY_MAINBOARD</span>
+              <span>PAYLOAD_MAX    15.0 g // 319.5 g TOTAL</span>
+              <span>THERMAL_CEIL   &lt;= 50 °C CONTINUOUS</span>
+            </div>
+          </div>
         </div>
 
-        <div class="metric-rule"></div>
+        <div class="chrome-bottom">
+          <span>TRMK // HARDWARE &amp; POWER</span>
+          <span>02 / 05</span>
+        </div>
       </section>
 
-      <!-- SLIDE 3: LIVE SCOPE / REAL TRACE (Dark Measurement Instrument #22182C) -->
+      <!-- SLIDE 3: LIVE SCOPE / REAL LOG-SCALE PPK2 TRACE (#22182C) -->
       <section class="slide surface-dark slide-scope" data-steps="0">
-        <div class="scope-header">
-          <span class="sig-label" style="color:#F7F6F2;"><span class="sig-dot" style="background:#00A859"></span>02 // LIVE SCOPE · PPK2 TRACE</span>
+        <div class="chrome-top">
+          <span class="sig-label" style="color:#F7F6F2;"><span class="sig-dot" style="background:#00A859"></span>02 // LIVE SCOPE · PPK2 ACQUISITION</span>
+          <span class="mono" style="font-size:17px; color:rgba(247,246,242,0.72);">LOG SCALE · 1 µA – 100 mA</span>
+        </div>
+
+        <div class="scope-top-block">
           <h2 class="display scope-title">2.03 µA Deep-Sleep im Wald</h2>
+          <div class="scope-readouts">
+            <span><span class="dim">AVG</span>4.71 µA</span>
+            <span><span class="dim">MAX</span>18.4 mA</span>
+            <span><span class="dim">Q</span>0.93 mC</span>
+          </div>
         </div>
 
         <div class="scope-canvas-wrap">
-          <svg viewBox="0 0 1712 520" width="100%" height="520" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg id="ppk2Svg" viewBox="0 0 1712 520" width="100%" height="520" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="scopeSpectrum" x1="0" y1="0" x2="1712" y2="0" gradientUnits="userSpaceOnUse">
+              <linearGradient id="scopeVertical" x1="0" y1="36" x2="0" y2="468" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFB703" />
-                <stop offset="50%" stop-color="#00A859" />
+                <stop offset="52%" stop-color="#00A859" />
                 <stop offset="100%" stop-color="#0077E6" />
               </linearGradient>
             </defs>
-            <!-- Grid hairlines -->
-            <line x1="0" y1="456" x2="1712" y2="456" stroke="rgba(247,246,242,0.22)" stroke-width="1" stroke-dasharray="6 6" />
-            <line x1="0" y1="240" x2="1712" y2="240" stroke="rgba(247,246,242,0.10)" stroke-width="1" />
-            <line x1="0" y1="60"  x2="1712" y2="60"  stroke="rgba(247,246,242,0.10)" stroke-width="1" />
 
-            <!-- Animated JSON-driven current trace -->
-            <path id="ppk2Path" class="scope-trace-path" stroke="url(#scopeSpectrum)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+            <!-- Log-scale Y graticule (100mA, 10mA, 1mA, 100µA, 10µA, 1µA) -->
+            <g font-family="Fira Code, monospace" font-size="14" fill="rgba(247,246,242,0.52)">
+              <line x1="110" y1="36"  x2="1680" y2="36"  stroke="rgba(247,246,242,0.12)" stroke-width="1" />
+              <text x="96" y="41" text-anchor="end">100 mA</text>
 
-            <!-- Callouts -->
+              <line x1="110" y1="122" x2="1680" y2="122" stroke="rgba(247,246,242,0.12)" stroke-width="1" />
+              <text x="96" y="127" text-anchor="end">10 mA</text>
+
+              <line x1="110" y1="209" x2="1680" y2="209" stroke="rgba(247,246,242,0.12)" stroke-width="1" />
+              <text x="96" y="214" text-anchor="end">1 mA</text>
+
+              <line x1="110" y1="295" x2="1680" y2="295" stroke="rgba(247,246,242,0.12)" stroke-width="1" />
+              <text x="96" y="300" text-anchor="end">100 µA</text>
+
+              <line x1="110" y1="382" x2="1680" y2="382" stroke="rgba(247,246,242,0.12)" stroke-width="1" />
+              <text x="96" y="387" text-anchor="end">10 µA</text>
+
+              <line x1="110" y1="468" x2="1680" y2="468" stroke="rgba(247,246,242,0.22)" stroke-width="1" />
+              <text x="96" y="473" text-anchor="end">1 µA</text>
+            </g>
+
+            <!-- Time axis X ticks (0 .. 500 ms) -->
+            <g font-family="Fira Code, monospace" font-size="14" fill="rgba(247,246,242,0.52)">
+              <text x="110"  y="502" text-anchor="middle">0 ms</text>
+              <text x="424"  y="502" text-anchor="middle">100 ms</text>
+              <text x="738"  y="502" text-anchor="middle">200 ms</text>
+              <text x="1052" y="502" text-anchor="middle">300 ms</text>
+              <text x="1366" y="502" text-anchor="middle">400 ms</text>
+              <text x="1680" y="502" text-anchor="middle">500 ms</text>
+            </g>
+
+            <!-- Measurement Cursors -->
             <g class="scope-callout">
-              <circle cx="445" cy="72" r="9" fill="#FFB703" />
-              <text x="468" y="78" fill="#F7F6F2" font-family="Fira Code, monospace" font-size="22">PEAK // 18.4 mA (INT8 INFERENCE)</text>
+              <line id="cursorStart" x1="455" y1="36" x2="455" y2="468" stroke="rgba(247,246,242,0.34)" stroke-width="1" stroke-dasharray="5 5" />
+              <line id="cursorEnd"   x1="1121" y1="36" x2="1121" y2="468" stroke="rgba(247,246,242,0.34)" stroke-width="1" stroke-dasharray="5 5" />
+              <line id="cursorSpan"  x1="455" y1="54" x2="1121" y2="54" stroke="rgba(247,246,242,0.55)" stroke-width="1" />
+              <text id="cursorLabel" x="788" y="48" text-anchor="middle" fill="#F7F6F2" font-family="Fira Code, monospace" font-size="15">Δt 212 ms (INT8 INFERENCE)</text>
 
-              <circle cx="1450" cy="455" r="9" fill="#00A859" />
-              <text x="1220" y="428" fill="#00A859" font-family="Fira Code, monospace" font-size="22">SLEEP // 2.03 uA</text>
+              <line id="sleepCursorLine" x1="110" y1="441" x2="1680" y2="441" stroke="rgba(0,168,89,0.45)" stroke-width="1" stroke-dasharray="6 6" />
+            </g>
+
+            <!-- Data-driven PPK2 Trace -->
+            <path id="ppk2Path" class="scope-trace-path" stroke="url(#scopeVertical)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+
+            <!-- Data-anchored Callouts (computed in JS) -->
+            <g class="scope-callout">
+              <circle id="peakDot" cx="900" cy="100" r="6" fill="#FFB703" />
+              <path id="peakLeader" d="" stroke="#FFB703" stroke-width="1.5" fill="none" />
+              <text id="peakLabel" x="1040" y="72" fill="#F7F6F2" font-family="Fira Code, monospace" font-size="17">PEAK 18.4 mA</text>
+
+              <circle id="sleepDot" cx="1400" cy="441" r="6" fill="#00A859" />
+              <path id="sleepLeader" d="" stroke="#00A859" stroke-width="1.5" fill="none" />
+              <text id="sleepLabel" x="1250" y="395" text-anchor="end" fill="#00A859" font-family="Fira Code, monospace" font-size="17">SLEEP 2.03 µA</text>
             </g>
           </svg>
         </div>
 
-        <div class="scope-footer mono">
-          <span>SAMPLE_RATE: 16 kHz // CORTEX-M</span>
-          <span>CONF: 0.94 // PARUS_MAJOR</span>
+        <div class="chrome-bottom">
+          <span>PPK2_CAPTURE · 100 kS/s · CORTEX-M4 INT8 (38 KB)</span>
+          <span>03 / 05</span>
         </div>
       </section>
 
-      <!-- SLIDE 4: ANIMATED SYSTEM TRACE (S+ Open PCB Diagram with Fragment Steps) -->
+      <!-- SLIDE 4: ANIMATED SYSTEM TRACE (Real PCB Silkscreen + 45° Cobalt Traces + Agent Log) -->
       <section class="slide surface-light slide-trace" data-steps="3">
-        <div class="trace-header">
-          <span class="sig-label" style="color:#0077E6;"><span class="sig-dot" style="background:#0077E6"></span>03 // AGENTIC AI · SYSTEM TRACE</span>
-          <span class="mono" style="font-size:20px; color:#554A61;">HARDWARE-IN-THE-LOOP</span>
+        <div class="chrome-top">
+          <span class="sig-label" style="color:#0077E6;"><span class="sig-dot" style="background:#0077E6"></span>03 // AGENTIC AI · HARDWARE-IN-THE-LOOP</span>
+          <span class="mono" style="font-size:17px; color:#554A61;">PCB_SCHEMATIC // REV_A3</span>
         </div>
 
         <div class="trace-stage">
-          <svg viewBox="0 0 1680 460" width="100%" height="460" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- PCB Trace Paths -->
-            <path id="path1" data-trace-step="1" class="trace-link" d="M 240 200 H 540" stroke="#0077E6" stroke-width="4" />
-            <path id="path2" data-trace-step="2" class="trace-link" d="M 720 200 H 1020" stroke="#00A859" stroke-width="4" />
-            <path id="path3" data-trace-step="3" class="trace-link" d="M 1200 200 H 1440" stroke="#FFB703" stroke-width="4" />
-            <path id="pathLoop" data-trace-step="3" class="trace-link" d="M 1520 250 V 380 H 160 V 250" stroke="rgba(34,24,44,0.35)" stroke-width="3" stroke-dasharray="10 8" />
+          <svg viewBox="0 0 1712 410" width="100%" height="410" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="returnArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#554A61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
 
-            <!-- Animated Signal Pulses -->
-            <circle data-trace-step="1" class="trace-link" r="7" fill="#0077E6">
-              <animateMotion dur="1.6s" repeatCount="indefinite" path="M 240 200 H 540" />
+            <!-- 45° Mitered Cobalt PCB Traces (Single Pillar Color: #0077E6) -->
+            <path data-trace-step="1" class="trace-link" d="M 332 164 H 410 L 434 140 H 520 L 544 164 H 592" stroke="#0077E6" stroke-width="3.5" />
+            <circle data-trace-step="1" class="trace-link" cx="477" cy="140" r="8" fill="#F7F6F2" stroke="#0077E6" stroke-width="3" />
+
+            <path data-trace-step="2" class="trace-link" d="M 760 164 H 838 L 862 188 H 948 L 972 164 H 1020" stroke="#0077E6" stroke-width="3.5" />
+            <circle data-trace-step="2" class="trace-link" cx="905" cy="188" r="8" fill="#F7F6F2" stroke="#0077E6" stroke-width="3" />
+
+            <path data-trace-step="3" class="trace-link" d="M 1188 164 H 1266 L 1290 140 H 1376 L 1400 164 H 1448" stroke="#0077E6" stroke-width="3.5" />
+            <circle data-trace-step="3" class="trace-link" cx="1333" cy="140" r="8" fill="#F7F6F2" stroke="#0077E6" stroke-width="3" />
+
+            <!-- Animated Signal Pulses along 45° mitered paths -->
+            <circle data-trace-step="1" class="trace-link" r="6" fill="#0077E6">
+              <animateMotion dur="1.7s" repeatCount="indefinite" path="M 332 164 H 410 L 434 140 H 520 L 544 164 H 592" />
             </circle>
-            <circle data-trace-step="2" class="trace-link" r="7" fill="#00A859">
-              <animateMotion dur="1.6s" repeatCount="indefinite" path="M 720 200 H 1020" />
+            <circle data-trace-step="2" class="trace-link" r="6" fill="#0077E6">
+              <animateMotion dur="1.7s" repeatCount="indefinite" path="M 760 164 H 838 L 862 188 H 948 L 972 164 H 1020" />
             </circle>
-            <circle data-trace-step="3" class="trace-link" r="7" fill="#FFB703">
-              <animateMotion dur="1.6s" repeatCount="indefinite" path="M 1200 200 H 1440" />
+            <circle data-trace-step="3" class="trace-link" r="6" fill="#0077E6">
+              <animateMotion dur="1.7s" repeatCount="indefinite" path="M 1188 164 H 1266 L 1290 140 H 1376 L 1400 164 H 1448" />
             </circle>
 
-            <!-- Open Silkscreen Nodes (no SaaS cards) -->
+            <!-- 45° Return Feedback Trace with Arrowhead (clear below labels) -->
+            <path data-trace-step="3" class="trace-link" d="M 1528 212 V 310 L 1496 342 H 276 L 244 310 V 218"
+                  stroke="#554A61" stroke-width="2" marker-end="url(#returnArrow)" />
+            <text data-trace-step="3" class="trace-link" x="886" y="378" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="16">ITER_01 → ITER_04 // CLOSED HARDWARE LOOP</text>
+
+            <!-- IC Footprint U1: CODE (center x=244) -->
             <g data-trace-step="0" class="trace-node">
-              <circle cx="160" cy="200" r="18" fill="#0077E6" />
-              <text x="160" y="146" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="32">CODE</text>
-              <text x="160" y="264" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="18">AGENT_DIFF</text>
+              <text x="244" y="96" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="16">U1 · AGENT</text>
+              <rect x="164" y="120" width="160" height="88" stroke="#22182C" stroke-width="2" fill="#F7F6F2" />
+              <circle cx="180" cy="136" r="4.5" fill="#0077E6" />
+              <path d="M 154 140 H 164 M 154 156 H 164 M 154 172 H 164 M 154 188 H 164 M 324 140 H 334 M 324 156 H 334 M 324 172 H 334 M 324 188 H 334" stroke="#22182C" stroke-width="2.5" />
+              <text x="244" y="174" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="26">CODE</text>
             </g>
 
+            <!-- IC Footprint U2: FLASH (center x=672) -->
             <g data-trace-step="1" class="trace-node">
-              <circle cx="630" cy="200" r="18" fill="#0077E6" />
-              <text x="630" y="146" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="32">FLASH</text>
-              <text x="630" y="264" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="18">SWD / TARGET</text>
+              <text x="672" y="96" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="16">U2 · SWD</text>
+              <rect x="592" y="120" width="160" height="88" stroke="#22182C" stroke-width="2" fill="#F7F6F2" />
+              <circle cx="608" cy="136" r="4.5" fill="#0077E6" />
+              <path d="M 582 140 H 592 M 582 156 H 592 M 582 172 H 592 M 582 188 H 592 M 752 140 H 762 M 752 156 H 762 M 752 172 H 762 M 752 188 H 762" stroke="#22182C" stroke-width="2.5" />
+              <text x="672" y="174" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="26">FLASH</text>
             </g>
 
+            <!-- IC Footprint U3: MEASURE (center x=1100) -->
             <g data-trace-step="2" class="trace-node">
-              <circle cx="1110" cy="200" r="18" fill="#00A859" />
-              <text x="1110" y="146" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="32">MEASURE</text>
-              <text x="1110" y="264" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="18">PPK2 / SCOPE</text>
+              <text x="1100" y="96" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="16">U3 · PPK2</text>
+              <rect x="1020" y="120" width="160" height="88" stroke="#22182C" stroke-width="2" fill="#F7F6F2" />
+              <circle cx="1036" cy="136" r="4.5" fill="#0077E6" />
+              <path d="M 1010 140 H 1020 M 1010 156 H 1020 M 1010 172 H 1020 M 1010 188 H 1020 M 1180 140 H 1190 M 1180 156 H 1190 M 1180 172 H 1190 M 1180 188 H 1190" stroke="#22182C" stroke-width="2.5" />
+              <text x="1100" y="174" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="24">MEASURE</text>
             </g>
 
+            <!-- IC Footprint U4: FIX (center x=1528) -->
             <g data-trace-step="3" class="trace-node">
-              <circle cx="1520" cy="200" r="18" fill="#FFB703" />
-              <text x="1520" y="146" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="32">FIX</text>
-              <text x="1520" y="264" text-anchor="middle" fill="#9E6B00" font-family="Fira Code, monospace" font-size="18">ITER_04 -> PASS</text>
+              <text x="1528" y="96" text-anchor="middle" fill="#554A61" font-family="Fira Code, monospace" font-size="16">U4 · VERIFY</text>
+              <rect x="1448" y="120" width="160" height="88" stroke="#22182C" stroke-width="2" fill="#F7F6F2" />
+              <circle id="u4Pin1" cx="1464" cy="136" r="4.5" fill="#0077E6" />
+              <path d="M 1438 140 H 1448 M 1438 156 H 1448 M 1438 172 H 1448 M 1438 188 H 1448 M 1608 140 H 1618 M 1608 156 H 1618 M 1608 172 H 1618 M 1608 188 H 1618" stroke="#22182C" stroke-width="2.5" />
+              <text x="1528" y="174" text-anchor="middle" fill="#22182C" font-family="Sora, sans-serif" font-weight="800" font-size="26">FIX</text>
             </g>
           </svg>
+
+          <!-- Bare Process Log (Prozess statt fertige Illusion) -->
+          <div class="agent-log">
+            <div class="log-row" data-log-step="0">
+              <span>ITER_01</span><span class="log-fail">FAIL</span><span>SLEEP 45.2 µA</span><span class="log-note">// UART clock not gated before WFI</span>
+            </div>
+            <div class="log-row dim" data-log-step="1">
+              <span>ITER_02</span><span class="log-fail">FAIL</span><span>SLEEP 11.8 µA</span><span class="log-note">// Floating I2C pull-up blocks deep sleep</span>
+            </div>
+            <div class="log-row dim" data-log-step="2">
+              <span>ITER_03</span><span class="log-fail">FAIL</span><span>DRC 2 ERRORS</span><span class="log-note">// Poka-yoke clearance on Faceboard Rev A</span>
+            </div>
+            <div class="log-row dim" data-log-step="3">
+              <span>ITER_04</span><span class="log-pass">PASS</span><span>SLEEP 2.03 µA</span><span class="log-note">// Verified on PPK2 + JLCPCB export clean</span>
+            </div>
+          </div>
         </div>
 
-        <div class="trace-caption">
-          <span id="traceCaptionText">STEP 01 // CODE — Agent schreibt Firmware oder PCB-Diff.</span>
-          <span class="mono" style="font-size:18px; color:#554A61;">ARROW_RIGHT -> NEXT STEP</span>
+        <div class="chrome-bottom">
+          <span>TRMK // AGENTIC AI &amp; WORKFLOWS</span>
+          <span>04 / 05</span>
         </div>
       </section>
 
-      <!-- SLIDE 5: HARD SPLIT (50 / 50) -->
+      <!-- SLIDE 5: HARD SPLIT (50 / 50 · Real Bench Macro Photo) -->
       <section class="slide slide-split" data-steps="0">
         <div class="split-photo">
-          <div class="mono" style="font-size:20px; color:rgba(247,246,242,0.85);">
-            PHOTO_SLOT // FULL-BLEED BENCH OR FOREST MACRO
-          </div>
+          <img src="../assets/photo-bench-pcb.png" alt="Custom embedded PCB under oscilloscope probe on ESD workbench" />
+          <div class="split-caption">FIG. 05 // WORKBENCH · CORTEX-M4 · PPK2 PROBE</div>
         </div>
+
         <div class="split-editorial">
-          <span class="sig-label" style="color:#554A61;"><span class="sig-dot" style="background:#00A859"></span>TRMK.DE</span>
-          <div>
-            <h2 class="display split-thesis">Limits sind der Ort, an dem gutes Engineering beginnt.</h2>
+          <div class="split-main">
+            <h2 class="display split-thesis">Limits sind<br />der Ort, an dem<br />Engineering beginnt.</h2>
             <p class="split-copy">Kein Rechenzentrum am Baum. Kein Vogelgesang wartet auf einen Cloud-Roundtrip.</p>
           </div>
-          <div class="mono" style="font-size:20px; color:#554A61; border-top:1px solid rgba(34,24,44,0.14); padding-top:20px;">
-            TOBIAS R.M.K. MEYER // TRMK.DE
+
+          <div class="split-footer">
+            <img class="split-wordmark" src="../trmk-brand-kit/trmk-wordmark-branching-k.svg" alt="TRMK" />
+            <span>TOBIAS R.M.K. MEYER // 05 / 05</span>
           </div>
         </div>
       </section>
 
     </main>
-    <div class="deck-hud" id="deckHud">01 / 05</div>
   </div>
   <script src="trmk-deck.js"></script>
 </body>

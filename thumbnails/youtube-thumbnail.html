@@ -3,181 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, initial-scale=1.0" />
-  <title>TRMK · YouTube Thumbnail Template (Honest Bench Spoiler)</title>
+  <title>TRMK · YouTube Thumbnail Template (S+ Honest Bench Spoiler)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --trmk-canvas: #F7F6F2;
-      --trmk-inverted: #22182C;
-      --trmk-ink-inverted: #F7F6F2;
-      --trmk-hw: #FFB703;
-      --trmk-bio: #00A859;
-      --trmk-ai: #0077E6;
-      --trmk-spectrum: linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       width: 1280px;
       height: 720px;
       overflow: hidden;
-      background: var(--trmk-inverted);
+      background: #22182C;
       font-family: 'IBM Plex Sans', system-ui, sans-serif;
-      color: var(--trmk-ink-inverted);
+      color: #F7F6F2;
     }
 
-    /* Full-Bleed Photo / Macro / Thermal Slot
-       Replace background-image with your real bench or forest photo:
-       background-image: url('./your-photo.jpg'); */
     .thumb {
       position: relative;
       width: 1280px;
       height: 720px;
-      background-color: #1A1322;
-      background-image:
-        radial-gradient(circle at 74% 46%, rgba(0, 168, 89, 0.24) 0%, rgba(0, 119, 230, 0.14) 38%, transparent 70%),
-        radial-gradient(circle at 82% 28%, rgba(255, 183, 3, 0.22) 0%, transparent 45%),
-        radial-gradient(rgba(247, 246, 242, 0.08) 1px, transparent 1px);
-      background-size: cover, cover, 24px 24px;
-      background-position: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 52px 60px;
+      overflow: hidden;
     }
 
-    /* Targeted directional scrim so free typography stays razor sharp over any photo */
+    /* Full-bleed real documentary photograph */
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 64% center;
+      display: block;
+    }
+
+    /* Neutral directional scrim: strong contrast left for type, crisp photo right */
     .scrim {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(34, 24, 44, 0.90) 0%, rgba(34, 24, 44, 0.52) 56%, rgba(34, 24, 44, 0.18) 100%),
-        linear-gradient(to top, rgba(34, 24, 44, 0.86) 0%, transparent 48%);
-      pointer-events: none;
+        linear-gradient(90deg, rgba(34, 24, 44, 0.92) 0%, rgba(34, 24, 44, 0.72) 44%, rgba(34, 24, 44, 0.14) 76%, rgba(34, 24, 44, 0.06) 100%),
+        linear-gradient(to top, rgba(34, 24, 44, 0.72) 0%, transparent 38%);
     }
 
-    /* Top HUD: Honest Telemetry Status (no boxed pill, pure signal dot + Fira Code) */
-    .hud-top {
+    /* Content stays strictly clear of YouTube's bottom-right timestamp zone */
+    .stage {
       position: relative;
       z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 48px 56px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hud-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: 'Fira Code', ui-monospace, monospace;
-      font-size: 22px;
-      letter-spacing: 0.04em;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      color: rgba(247, 246, 242, 0.86);
     }
 
-    .telemetry-status {
+    .hud-left {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      color: var(--trmk-ink-inverted);
+      gap: 12px;
     }
 
-    .sig-square {
-      width: 12px;
-      height: 12px;
-      background: var(--trmk-hw);
+    .sig-dot {
+      width: 10px;
+      height: 10px;
+      background: #00A859;
       display: inline-block;
     }
 
-    .brand-tag {
-      color: rgba(247, 246, 242, 0.72);
-      font-size: 20px;
+    /* Hero Hook: Huge numeric anchor + crisp 3-word headline, NO confining box */
+    .hero-block {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Center / Bottom: Free Sora 800 Headline (max 4 words, NO confining box) + Real Trace Overlay */
-    .stage-bottom {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: end;
+    .metric-hook {
+      font-family: 'Sora', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 132px;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: #FFB703;
     }
 
     .headline {
       font-family: 'Sora', system-ui, sans-serif;
       font-weight: 800;
-      font-size: 92px;
-      line-height: 0.96;
+      font-size: 74px;
+      line-height: 0.98;
       letter-spacing: -0.035em;
-      color: var(--trmk-ink-inverted);
+      color: #F7F6F2;
       text-transform: uppercase;
     }
 
-    .sub-metric {
-      margin-top: 22px;
-      font-family: 'Fira Code', ui-monospace, monospace;
-      font-size: 22px;
-      color: rgba(247, 246, 242, 0.82);
-    }
-
-    /* Live Measurement / Spectrogram Overlay (open, no card box) */
-    .trace-overlay {
+    /* Bottom-left only — bottom-right 260x84px kept clean for YouTube duration badge */
+    .bottom-left {
+      max-width: 680px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 6px;
     }
 
-    .trace-label {
-      display: flex;
-      justify-content: space-between;
+    .meta-line {
       font-family: 'Fira Code', ui-monospace, monospace;
-      font-size: 16px;
-      color: rgba(247, 246, 242, 0.72);
+      font-size: 20px;
+      color: rgba(247, 246, 242, 0.84);
+      letter-spacing: 0.03em;
     }
 
-    .spectrum-rule {
+    .spectrum-bar {
       height: 4px;
-      width: 100%;
-      background: var(--trmk-spectrum);
+      width: 440px;
+      background: linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%);
     }
   </style>
 </head>
 <body>
   <div class="thumb">
+    <img class="bg-photo" src="../assets/photo-forest-node.png" alt="Autonomous bioacoustic sensor mounted on mossy beech bark" />
     <div class="scrim"></div>
 
-    <div class="hud-top">
-      <div class="telemetry-status">
-        <span class="sig-square"></span>
-        <span>2.03 uA // EDGE ML IM WALD</span>
+    <div class="stage">
+      <div class="hud-top">
+        <span class="hud-left"><span class="sig-dot"></span>TRMK // FIELD NOTES</span>
+        <span>CORTEX-M · INT8</span>
       </div>
-      <div class="brand-tag">TRMK // FIELD NOTES</div>
-    </div>
 
-    <div class="stage-bottom">
-      <div>
+      <div class="hero-block">
+        <div class="metric-hook">2.03 µA</div>
         <h1 class="headline">EDGE ML<br />IM WALD</h1>
-        <div class="sub-metric">CONF: 0.94 // PARUS_MAJOR // INT8 38 KB</div>
       </div>
 
-      <div class="trace-overlay">
-        <div class="trace-label">
-          <span>PPK2_TRACE // 16 kHz</span>
-          <span style="color:#00A859;">SLEEP: 2.03 uA</span>
-        </div>
-        <svg viewBox="0 0 460 150" width="100%" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="trmkSpec" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFB703" />
-              <stop offset="50%" stop-color="#00A859" />
-              <stop offset="100%" stop-color="#0077E6" />
-            </linearGradient>
-          </defs>
-          <line x1="0" y1="128" x2="460" y2="128" stroke="rgba(247,246,242,0.22)" stroke-width="1" stroke-dasharray="4 4" />
-          <path d="M 0 126 L 68 126 L 80 124 L 92 26 L 104 42 L 118 22 L 130 116 L 146 126 L 240 126 L 254 58 L 268 74 L 284 48 L 298 120 L 312 126 L 460 126"
-                stroke="url(#trmkSpec)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
-          <circle cx="118" cy="22" r="6" fill="#FFB703" />
-          <text x="130" y="27" fill="#F7F6F2" font-family="Fira Code, monospace" font-size="14">PEAK 18.4 mA</text>
-        </svg>
-        <div class="spectrum-rule"></div>
+      <div class="bottom-left">
+        <div class="meta-line">CONF: 0.94 // PARUS_MAJOR // 38 KB SRAM</div>
+        <div class="spectrum-bar"></div>
       </div>
     </div>
   </div>
