@@ -1,3 +1,4 @@
+(() => {
 // TRMK · Standalone, modeled hardware instruments for the 1712 px keynote stage.
 const paper = '#F7F6F2', ink = '#22182C', muted = '#554A61';
 const gold = '#FFB703', fault = '#9E6B00', pass = '#00A859', bus = '#0077E6';
@@ -131,7 +132,7 @@ const scopeStyles = `
   .trmk-scope .scrub-target { cursor:crosshair; touch-action:pan-y }
 `;
 
-export function initInteractivePpk2Scope(containerEl) {
+function initInteractivePpk2Scope(containerEl) {
   const root = mount(containerEl, 'trmk-scope', scopeStyles, `
     <div class="modes" role="group" aria-label="Acquisition mode">
       ${modes.map(m => `<button type="button">${m.name}</button>`).join('')}
@@ -376,7 +377,7 @@ const pcbStyles = `
   .trmk-pcb .iterations span:last-child { font-size:1.1cqw }
 `;
 
-export function initInteractivePcbLoop(containerEl) {
+function initInteractivePcbLoop(containerEl) {
   const feedback = 'M1546 192v15l-24 24H190l-24 -24v-15';
   const root = mount(containerEl, 'trmk-pcb', pcbStyles, `
     <svg viewBox="0 0 1712 430" fill="none" text-anchor="middle" role="img">
@@ -419,3 +420,6 @@ export function initInteractivePcbLoop(containerEl) {
   setStep(0);
   return { setStep };
 }
+
+window.TRMKViz = { initInteractivePpk2Scope, initInteractivePcbLoop };
+})();

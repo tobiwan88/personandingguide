@@ -1,3 +1,4 @@
+(() => {
 /* =============================================================================
  * TRMK V2 · 3D Stage — instrument-grade Three.js modules for the keynote deck
  *
@@ -1097,7 +1098,7 @@ function buildThermalPcb(THREE, renderer, canvas, host) {
  * @param {HTMLCanvasElement} canvasEl
  * @returns {{ setActive(on: boolean): void, resize(): void, dispose(): void }}
  */
-export function initAcousticTerrain3D(canvasEl) {
+function initAcousticTerrain3D(canvasEl) {
   const stage = createStage(canvasEl, { alpha: false, build: buildAcousticTerrain });
   return {
     setActive: stage.setActive,
@@ -1112,7 +1113,7 @@ export function initAcousticTerrain3D(canvasEl) {
  * @param {HTMLCanvasElement} canvasEl
  * @returns {{ setThermalState(state: 0|1): void, setActive(on: boolean): void, resize(): void, dispose(): void }}
  */
-export function initThermalPcb3D(canvasEl) {
+function initThermalPcb3D(canvasEl) {
   const stage = createStage(canvasEl, { alpha: true, build: buildThermalPcb });
   return {
     setThermalState(state) {
@@ -1127,3 +1128,6 @@ export function initThermalPcb3D(canvasEl) {
     dispose: stage.dispose,
   };
 }
+
+window.TRMK3D = { initAcousticTerrain3D, initThermalPcb3D };
+})();
