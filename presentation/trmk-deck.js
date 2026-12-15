@@ -1,6 +1,6 @@
-/* TRMK V2 · S+ Tier Interactive Keynote Coordinator (works via file:// and http://) */
+/* TRMK keynote coordinator (works via file:// and http://) */
 (() => {
-  const { initAcousticTerrain3D, initThermalPcb3D } = window.TRMK3D;
+  const { initBoardPlate } = window.TRMKBoard;
   const { initInteractivePpk2Scope, initInteractivePcbLoop } = window.TRMKViz;
 
   const stage = document.getElementById('deckStage');
@@ -17,9 +17,8 @@
   window.addEventListener('resize', fitStage);
   fitStage();
 
-  // 2. Mount Three.js 3D Stages (Slides 1 & 2)
-  const acoustic3D = initAcousticTerrain3D(document.getElementById('forestField3dCanvas'));
-  const thermal3D = initThermalPcb3D(document.getElementById('thermal3dCanvas'));
+  // 2. Mount the real-board plate (Slide 2)
+  const thermal3D = initBoardPlate(document.getElementById('boardPlateMount'));
 
   // 3. Mount Interactive 2D Instruments (Slides 3 & 4)
   const ppk2Mount = document.getElementById('interactivePpk2Mount');
@@ -53,14 +52,16 @@
 
     if (step === 0) {
       el.textContent = '103 °C';
-      el.classList.remove('resolved');
-      delta.textContent = 'REV_A2 // AP2112K LDO @ 200 mA';
-      state.textContent = 'THERMAL LIMIT EXCEEDED';
+      delta.textContent = 'U5 · 71.4 °C/W standard board';
+      state.textContent = 'Datasheet peak, illustrative spread';
+      document.getElementById('metricHandText').textContent = 'ouch.';
+      document.getElementById('metricHand').style.left = '800px';
     } else {
-      el.textContent = '38 °C';
-      el.classList.add('resolved');
-      delta.textContent = 'REV_A3 // BUCK CONVERTER · −65 K';
-      state.textContent = 'VERIFIED ON BENCH';
+      el.textContent = '70 °C';
+      delta.textContent = 'U5 · 33.6 °C/W evaluation-board copper · −33 K';
+      state.textContent = 'Datasheet peak, illustrative spread';
+      document.getElementById('metricHandText').textContent = 'more copper.';
+      document.getElementById('metricHand').style.left = '728px';
     }
 
     thermalButtons.forEach((b) => {
@@ -76,8 +77,6 @@
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === slideIdx));
 
-    // Pause inactive WebGL loops for 60fps efficiency
-    acoustic3D.setActive(slideIdx === 0);
     thermal3D.setActive(slideIdx === 1);
 
     if (slideIdx === 1) updateMetricSlide(stepIdx);

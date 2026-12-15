@@ -1,8 +1,8 @@
 (() => {
-// TRMK · Standalone, modeled hardware instruments for the 1712 px keynote stage.
-const paper = '#F7F6F2', ink = '#22182C', muted = '#554A61';
-const gold = '#FFB703', fault = '#9E6B00', pass = '#00A859', bus = '#0077E6';
-const dim = 'rgba(247,246,242,0.68)', cursor = '#4DA6FF';
+// TRMK · Standalone, illustrative hardware instruments for the 1712 px keynote stage.
+const paper = '#F3EEE4', ink = '#2A1F2D', muted = '#6B5F5A';
+const gold = '#FFB703', fault = '#2A1F2D', pass = '#0063C2', bus = '#0063C2';
+const dim = 'rgba(239,230,214,0.68)', cursor = '#FFB703';
 const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const repeat = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
@@ -33,9 +33,9 @@ function mount(host, name, styles, content) {
 }
 
 const modes = [
-  { name: '01 // FP32_BASELINE', avg: '18.4 mA', max: 64.2, sleep: 45.2, start: 52, dt: 380, days: 3 },
-  { name: '02 // INT8_QUANTIZED', avg: '4.71 µA', max: 18.4, sleep: 2.03, start: 110, dt: 212, days: 142 },
-  { name: '03 // EVENT_TRIGGERED', avg: '2.48 µA', max: 14.1, sleep: 1.85, start: 180, dt: 94, days: 310 }
+  { name: 'FP32 baseline', avg: '18.4 mA', max: 64.2, sleep: 45.2, start: 52, dt: 380, days: 3 },
+  { name: 'INT8 quantized', avg: '4.71 µA', max: 18.4, sleep: 2.03, start: 110, dt: 212, days: 142 },
+  { name: 'Event triggered', avg: '2.48 µA', max: 14.1, sleep: 1.85, start: 180, dt: 94, days: 310 }
 ];
 
 const left = 106, right = 1674, top = 64, bottom = 494;
@@ -77,7 +77,7 @@ function windowCharge(samples) {
     const mean = a.ua === b.ua ? a.ua : (b.ua - a.ua) / Math.log(b.ua / a.ua);
     nc += (b.t - a.t) * mean;
   }
-  return (nc / 1e6).toFixed(2) + ' mC';
+  return nc / 1e6; // mC
 }
 
 function graticule() {
@@ -126,9 +126,10 @@ const scopeStyles = `
   .trmk-scope .modes button:hover, .trmk-scope .modes button[aria-pressed=true] { color:${paper} }
   .trmk-scope .modes button[aria-pressed=true] { border-color:${gold} }
   .trmk-scope .modes span { margin-left:auto; font-size:.99cqw }
-  .trmk-scope .meters { margin-top:1.35cqw; justify-content:space-between; font-size:2cqw }
-  .trmk-scope .meters small { margin-right:.85cqw; color:${dim}; font-size:1.05cqw }
-  .trmk-scope .meters span:last-child { color:${gold} }
+  .trmk-scope .meters { margin-top:1.35cqw; justify-content:flex-start; gap:2.4cqw; font-size:1.05cqw; color:${dim} }
+  .trmk-scope .meters small { margin-right:.6cqw; opacity:.8; font-size:.9cqw }
+  .trmk-scope .meters span:last-child { order:-1; margin-right:auto; color:${gold}; font-size:4.6cqw; font-weight:600; line-height:1 }
+  .trmk-scope .meters span:last-child small { font-size:1.05cqw; color:${dim}; opacity:1 }
   .trmk-scope .scrub-target { cursor:crosshair; touch-action:pan-y }
 `;
 
@@ -136,7 +137,7 @@ function initInteractivePpk2Scope(containerEl) {
   const root = mount(containerEl, 'trmk-scope', scopeStyles, `
     <div class="modes" role="group" aria-label="Acquisition mode">
       ${modes.map(m => `<button type="button">${m.name}</button>`).join('')}
-      <span>MODEL // 500 ms WINDOW</span>
+      <span>500 ms window</span>
     </div>
     <svg viewBox="0 0 1712 544" fill="none" role="img">
       ${graticule()}
@@ -182,11 +183,14 @@ function initInteractivePpk2Scope(containerEl) {
       ${leader(peak, gold, `PEAK ${mode.max} mA`)}
       ${leader(sleep, cursor, `SLEEP ${mode.sleep} µA`)}`;
     svg.setAttribute('aria-label', `${mode.name}, ${mode.dt} ms active, peak ${mode.max} mA, sleep ${mode.sleep} µA`);
+    const qmc = windowCharge(samples);
+    const avgUa = mode.sleep + qmc * 1000 / 600;
+    const lifeDays = 16000 / avgUa / 24;
     root.querySelector('.meters').innerHTML = `
-      <span title="Estimated cycle average"><small>AVG</small>${mode.avg}</span>
-      <span><small>MAX</small>${mode.max} mA</span>
-      <span title="Integrated charge over 500 ms"><small>Q</small>${windowCharge(samples)}</span>
-      <span><small>EST_LIFE</small>${mode.days} DAYS</span>`;
+      <span title="Average over a 10-minute cycle with one wake-up"><small>avg, 1 wake / 10 min</small>${avgUa.toFixed(2)} µA</span>
+      <span><small>peak</small>${mode.max} mA</span>
+      <span title="Integrated charge over the 500 ms window"><small>Q per wake</small>${qmc.toFixed(2)} mC</span>
+      <span title="16 mAh cell, no self-discharge"><small>est. life, 16 mAh cell</small>${Math.round(lifeDays)} days</span>`;
     if (probe.getAttribute('visibility') === 'visible') scrub(probeX);
     triggerDraw();
   }
@@ -231,24 +235,24 @@ function initInteractivePpk2Scope(containerEl) {
 }
 
 const iterations = [
-  { patch: 'BASELINE', current: 45.2, issue: 'UART_CLK_LEAK', detail: '+43 µA',
-    action: 'Gate UART before WFI', pin: 0, states: ['ACTIVE', 'CLOCK', 'STUCK HIGH'] },
-  { patch: 'GATE_UART', current: 11.8, issue: 'I2C_PULLUP_FLOAT', detail: 'SCL',
-    action: 'Restore the I2C pull-up', pin: 1, states: ['ACTIVE', 'NOISY', 'RETRIGGER'] },
-  { patch: 'BIAS_SCL', current: null, issue: 'POKA_YOKE_DRC', detail: '0.12mm',
-    action: 'Increase Faceboard clearance', pin: 2, states: ['HALTED', 'IDLE', 'NO CAPTURE'] },
-  { patch: 'FIX_GAP', current: 2.03, issue: 'VERIFIED', detail: '2.03 µA',
-    action: 'PPK2 verified · PCB export clean', states: ['IDLE', 'GATED', 'SLEEP'] }
+  { patch: 'Baseline', current: 45.2, issue: 'UART clock leak', detail: '+43 µA',
+    action: 'Gate the UART before sleep', pin: 0, states: ['active', 'clock', 'stuck high'] },
+  { patch: 'Gate UART', current: 11.8, issue: 'I2C pull-up floating', detail: 'SCL',
+    action: 'Restore the I2C pull-up', pin: 1, states: ['active', 'noisy', 'retrigger'] },
+  { patch: 'Bias SCL', current: null, issue: 'Pad clearance (DRC)', detail: '0.12mm',
+    action: 'Increase pad clearance', pin: 2, states: ['halted', 'idle', 'no capture'] },
+  { patch: 'Fix gap', current: 2.03, issue: 'Verified', detail: '2.03 µA',
+    action: 'Capture clean, export the board', states: ['idle', 'gated', 'sleep'] }
 ];
 
 const centers = [175, 629, 1083, 1537];
-const chipNames = ['AGENT', 'SWD_FLASH', 'PPK2_SCOPE', 'VERIFY'];
+const chipNames = ['Agent', 'Flash', 'Scope', 'Verify'];
 const spline = 'calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"';
 
 function footprint(x, i) {
   const pins = repeat(6, n => `M-131 ${75 + 18*n}h15M116 ${75 + 18*n}h15`)
     + repeat(10, n => `M${18*n - 81} 48v12M${18*n - 81} 180v12`);
-  return `<g transform="translate(${x} 0)">
+  return `<g class="chip" transform="translate(${x} 0)" style="transition:opacity 420ms ${ease}">
     <text y="25" fill="${ink}" font-size="21">U${i + 1} · ${chipNames[i]}</text>
     <path d="${pins}" stroke="${ink}" stroke-width="4"/>
     <path d="M-116 73l13 -13H116V180H-116Z" fill="${paper}" stroke="${ink}" stroke-width="2.5"/>
@@ -294,7 +298,7 @@ function faultMarker(row) {
 function sparkline(current) {
   if (current == null) {
     return `<path d="M-82 109H82" stroke="${muted}" stroke-dasharray="5 6" stroke-width="2"/>
-      <text y="154" fill="${fault}" font-size="23">DRC_ERR</text>`;
+      <text y="154" fill="${fault}" font-size="23">DRC error</text>`;
   }
   // Common linear gain across captures. The same pulse train collapses toward the floor.
   const period = [0, .04, 0, .02, 0, .12, .78, .51, 1, .84, .93, .38, .32, .03, 0, .04];
@@ -313,10 +317,10 @@ function chipLabels(row, step) {
   const caption = (title, detail) => `<text y="119" font-size="28" font-weight="600" fill="${ink}">${title}</text>
     <text y="151" font-size="17" fill="${muted}">${detail}</text>`;
   return [
-    caption(row.patch, `ITER_0${step+1}`),
-    caption(halted ? 'HOLD' : 'FLASH', halted ? 'DRC BLOCK' : 'SWD → MCU'),
+    caption(row.patch, `Iteration ${step+1}`),
+    caption(halted ? 'Hold' : 'Flash', halted ? 'DRC block' : 'SWD → MCU'),
     sparkline(row.current),
-    `<text y="129" font-size="21" font-weight="600" fill="${ok ? pass : fault}">${ok ? 'PASS · 2.03 µA' : halted ? 'FAIL · DRC' : `FAIL · ${row.current} µA`}</text>`
+    `<text y="129" font-size="21" font-weight="600" fill="${ok ? pass : fault}">${ok ? 'pass · 2.03 µA' : halted ? 'fail · DRC' : `fail · ${row.current} µA`}</text>`
   ];
 }
 
@@ -347,22 +351,22 @@ function analyzer(step) {
     return `<g transform="translate(0 ${y})">
       <text x="0" y="6" fill="${ink}">${name}</text>
       <path d="M176 11H1504" stroke="${ink}" opacity=".14"/>
-      <path d="${d}H1504" stroke="${color}" stroke-width="2.5"/>
+      <path d="${d}H1504" stroke="${color}" stroke-width="2.5"${alert ? ' stroke-dasharray="6 4"' : ''}/>
       <text x="1712" y="6" fill="${alert ? fault : muted}" text-anchor="end">${iterations[step].states[i]}</text>
     </g>`;
   }).join('');
   return `<g text-anchor="start" font-size="18">
     <path d="${grid}" stroke="${ink}" opacity=".14" stroke-dasharray="3 4"/>
-    <text y="276" fill="${muted}" font-size="16">LOGIC ANALYZER</text>
+    <text y="276" fill="${muted}" font-size="16">Logic analyzer</text>
     <path d="M176 270H1504" stroke="${ink}" opacity=".24"/>
-    <text x="1712" y="276" font-size="16" text-anchor="end" fill="${muted}">ITER_0${step+1} // 3 CH</text>
+    <text x="1712" y="276" font-size="16" text-anchor="end" fill="${muted}">Iteration ${step+1} · 3 channels</text>
     ${lanes}
   </g>`;
 }
 
 const pcbStyles = `
   .trmk-pcb { color:${ink} }
-  .trmk-pcb .iterations { margin-top:2cqw; padding-top:.9cqw; border-top:1px solid rgba(34,24,44,.14) }
+  .trmk-pcb .iterations { margin-top:2cqw; padding-top:.9cqw; border-top:1px solid rgba(42,31,45,.14) }
   .trmk-pcb .iterations button { display:grid; align-items:center; width:100%; min-height:3.1cqw;
     grid-template-columns:2.6% 12% 9% 19% 23% 1fr; color:${muted}; font-size:1.2cqw;
     transition:color 220ms ${ease} }
@@ -372,8 +376,8 @@ const pcbStyles = `
   .trmk-pcb .iterations button[aria-pressed=true] { color:${ink}; font-weight:600 }
   .trmk-pcb .iterations button[aria-pressed=true] span:first-child,
   .trmk-pcb .iterations button:hover span:first-child { color:${bus} }
-  .trmk-pcb .iterations span:nth-child(2) { color:${fault} }
-  .trmk-pcb .iterations button:last-child span:nth-child(2) { color:${pass} }
+  .trmk-pcb .iterations span:nth-child(2) { color:${ink}; text-decoration:line-through }
+  .trmk-pcb .iterations button:last-child span:nth-child(2) { color:${pass}; text-decoration:none; font-weight:600 }
   .trmk-pcb .iterations span:last-child { font-size:1.1cqw }
 `;
 
@@ -391,9 +395,9 @@ function initInteractivePcbLoop(containerEl) {
     <div class="iterations" role="group" aria-label="Iteration log">
       ${iterations.map((row, i) => `
         <button type="button" data-log-step="${i}">
-          <span>ITER_0${i+1}</span><span>${i === 3 ? 'PASS' : 'FAIL'}</span>
-          <span>${row.current == null ? 'DRC 0.12 mm' : `SLEEP ${row.current} µA`}</span>
-          <span>${row.issue}</span><span>// ${row.action}</span>
+          <span>Iteration ${i+1}</span><span>${i === 3 ? 'pass' : 'fail'}</span>
+          <span>${row.current == null ? 'DRC 0.12 mm' : `sleep ${row.current} µA`}</span>
+          <span>${row.issue}</span><span>${row.action}</span>
         </button>`).join('')}
     </div>`);
   const svg = root.querySelector('svg');
@@ -405,10 +409,11 @@ function initInteractivePcbLoop(containerEl) {
     if (!Number.isInteger(step) || !iterations[step] || active === step) return;
     active = step;
     const row = iterations[step];
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === step));
+    buttons.forEach((button, i) => { button.setAttribute('aria-pressed', i === step); button.style.opacity = i > step ? '.38' : ''; });
     chipLabels(row, step).forEach((label, i) => { silk[i].innerHTML = label; });
     pin.setAttribute('fill', step === 3 ? pass : bus);
-    svg.querySelector('.feedback').textContent = step === 3 ? 'VERIFIED // CLOSE LOOP' : `RETRY // ${iterations[step+1].patch}`;
+    svg.querySelectorAll('.chip').forEach((chip, i) => { chip.style.opacity = i === step ? 1 : 0.38; });
+    svg.querySelector('.feedback').textContent = step === 3 ? 'verified · loop closed' : `retry · ${iterations[step+1].patch.toLowerCase()}`;
     svg.querySelector('.diagnostics').innerHTML = faultMarker(row) + analyzer(step);
     svg.setAttribute('aria-label', `Iteration ${step+1}, ${row.issue}, ${row.detail}. ${row.action}. SWDIO, I2C_SCL, SLEEP_IRQ: ${row.states.join(', ')}.`);
   }

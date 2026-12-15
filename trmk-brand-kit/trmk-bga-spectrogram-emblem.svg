@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200" role="img" aria-label="TRMK BGA Dot Matrix to Spectrogram Emblem">
   <defs>
-    <linearGradient id="specGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFB703"/>
-      <stop offset="50%" stop-color="#00A859"/>
-      <stop offset="100%" stop-color="#0077E6"/>
-    </linearGradient>
+    
   </defs>
 
   <!-- Column 1: Marigold Solar (Hardware / Constraint) -->
@@ -17,7 +13,7 @@
   </g>
 
   <!-- Column 2: Botanical Emerald (Signal / Field) -->
-  <g fill="#00A859">
+  <g fill="#FFB703" fill-opacity=".7">
     <circle cx="76" cy="36" r="10"/>
     <circle cx="76" cy="68" r="10"/>
     <circle cx="76" cy="100" r="10"/>
@@ -26,7 +22,7 @@
   </g>
 
   <!-- Column 3: Cobalt Sky (Edge AI / Inference) -->
-  <g fill="#0077E6">
+  <g fill="#FFB703" fill-opacity=".45">
     <circle cx="116" cy="36" r="10"/>
     <circle cx="116" cy="68" r="10"/>
     <circle cx="116" cy="100" r="10"/>
@@ -35,7 +31,7 @@
   </g>
 
   <!-- Transition lines into spectrogram -->
-  <g stroke="#22182C" stroke-opacity="0.22" stroke-width="2" fill="none">
+  <g stroke="#2A1F2D" stroke-opacity="0.22" stroke-width="2" fill="none">
     <path d="M 126 36 C 155 36, 155 86, 182 86"/>
     <path d="M 126 68 C 155 68, 155 93, 182 93"/>
     <path d="M 126 100 H 182"/>
@@ -44,7 +40,7 @@
   </g>
 
   <!-- Spectrogram / Acoustic Waveform Bars (Variant 5D/6C style) -->
-  <g fill="url(#specGrad)">
+  <g fill="#FFB703">
     <rect x="184" y="84" width="6" height="32" rx="3"/>
     <rect x="196" y="72" width="6" height="56" rx="3"/>
     <rect x="208" y="56" width="6" height="88" rx="3"/>

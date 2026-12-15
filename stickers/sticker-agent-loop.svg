@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 266" width="366" height="266" role="img" aria-label="Agent loop sticker">
+  <defs><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .17  0 0 0 0 .12  0 0 0 0 .08  0 0 0 .9 -.15"/></filter></defs><g transform="translate(18,18)">
+  <g fill="#FBF8F1" stroke="#FBF8F1" stroke-width="22" stroke-linejoin="round"><path d="M0 0H300L330 30V230H0Z"/></g>
+  <clipPath id="c-d"><path d="M0 0H300L330 30V230H0Z"/></clipPath>
+  <g clip-path="url(#c-d)"><rect width="330" height="230" fill="#2A1F2D"/>
+<g font-family="'Fira Code', ui-monospace, Menlo, monospace" font-size="15" fill="#EFE6D6"><text x="22" y="52" fill-opacity=".55">1  sleep 45.2 µA</text><path d="M20 47H190" stroke="#E0976A" stroke-width="2"/>
+<text x="22" y="82" fill-opacity=".55">2  sleep 11.8 µA</text><path d="M20 77H190" stroke="#E0976A" stroke-width="2"/>
+<text x="22" y="112" fill-opacity=".55">3  DRC 0.12 mm</text><path d="M20 107H178" stroke="#E0976A" stroke-width="2"/>
+<text x="22" y="152" fill="#4DA6FF" font-weight="600">4  sleep 2.03 µA</text></g>
+<path d="M20 166H300" stroke="#4DA6FF" stroke-width="2"/>
+<text x="22" y="204" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="28" fill="#E0976A">three tries.</text>
+<text x="308" y="208" font-family="'Fira Code', ui-monospace, Menlo, monospace" font-size="11" fill="#EFE6D6" fill-opacity=".6" text-anchor="end">illustrative loop</text><rect width="330" height="230" filter="url(#g)" opacity=".12" style="mix-blend-mode:screen"/></g></g></svg>

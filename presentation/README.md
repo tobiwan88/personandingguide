@@ -1,18 +1,19 @@
-# TRMK · S+ No-Card Presentation Template (`1920×1080`)
+# TRMK · Plate-Based Keynote (`1920×1080`)
 
-Keynote architecture for technical talks — zero SaaS card slop, English default.
+Five slides, no cards, one ink per slide, grain on everything. Open `index.html` directly (file://-safe, no network except Google Fonts).
 
-## Rules (STRICT)
-- **No-Card Policy:** No white boxes, no KPI cards, no bordered bullet lists. Max 1 core idea (≤ 25 words body copy) per slide.
-- **Contrast Rhythm:** Never more than 2 light slides in a row. Alternate real full-bleed photography, light editorial (`#F7F6F2`), and dark instrument mode (`#22182C`).
-- **Animation = Signal Flow:** Crisp technical easing (`cubic-bezier(0.22, 1, 0.36, 1)`), no playful bounce or zoom effects.
+## Rules
+- **Plates, not cards:** no boxes, no equal-weight stat rows; one dominant element per slide.
+- **One ink per slide:** Cover marigold, board marigold, scope marigold, agent loop cobalt, split emerald. Clay `#B5653A` is paper-only (handwritten note, underline), never data.
+- **Honest data:** slide 2 uses the real crabby A3 board and a datasheet-case thermal estimate; slides 1, 3, 4, 5 are labeled synthetic or illustrative. Replace them with your own captures before presenting them as measurements.
+- **Motion = signal flow:** `cubic-bezier(0.22, 1, 0.36, 1)`, 220 ms UI, 1200 ms trace draw-in.
 
-## The 5 Slide Archetypes
-1. **Full-Bleed Reality** — Edge-to-edge real photo + directional scrim + free `Sora 800` headline + minimal `Fira Code` HUD.
-2. **Monumental Metric** — Giant number (`250px`, state change `103 °C -> 38 °C` on fragment step) + asymmetric right-hand spec column.
-3. **Live Scope / Real Trace** — Dark `#22182C` PPK2 log-scale instrument with real 5-decade graticule, `Δt 212 ms` cursors, and data-anchored callouts.
-4. **Animated System Trace** — Open 45°-mitered Cobalt PCB silkscreen SVG (`U1`–`U4`) with `<animateMotion>` signal pulses + bare step-by-step agent iteration log.
-5. **Hard Split (50 / 50)** — 50% edge-to-edge real photo + 50% calm `#F7F6F2` editorial space.
+## Slides
+1. **Cover** – headline + synthetic spectrogram plate (`spectro.py`, injected by `build_spectrogram.py`).
+2. **Metric** – real crabby A3 board (`board/`), halftone heat around U5 (TPS61288), 103 °C vs 70 °C datasheet sensitivity cases. See `board/NOTES.md`.
+3. **Power profile** – illustrative log-scale profile; avg and life are computed from the trace (1 wake per 10 min, 16 mAh cell).
+4. **Agent loop** – illustrative four-iteration loop with schematic + logic analyzer.
+5. **Split** – synthetic spectrogram plate + thesis.
 
 ## Controls
 | Key | Action |
@@ -20,3 +21,10 @@ Keynote architecture for technical talks — zero SaaS card slop, English defaul
 | `ArrowRight` / `Space` | Next fragment step or slide |
 | `ArrowLeft` | Previous fragment step or slide |
 | `Home` / `End` | First / last slide |
+
+## Rebuild
+```sh
+python3 presentation/build_spectrogram.py   # cover + split plates (numpy)
+python3 presentation/board/build_plate.py   # real-board layer data
+python3 stickers/build_stickers.py          # sticker set + sheet
+```

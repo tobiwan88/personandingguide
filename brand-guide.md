@@ -34,7 +34,7 @@ At TRMK, untested AI promises and green CI checkmarks without a measurement don'
 
 | Pillar & Signal Color | Focus | Typical Question & Tone |
 | :--- | :--- | :--- |
-| **01 · Hardware & Power**<br>Marigold `#FFB703` (Text: `#9E6B00`) | Ultra-low-power, PCB design, LiPo/solar, thermal & weight budgets | “How do we push sleep current from 45 µA down to 2 µA before winter drains the cell?” |
+| **01 · Hardware & Power**<br>Marigold `#FFB703` (Text: `#8A5D00`) | Ultra-low-power, PCB design, LiPo/solar, thermal & weight budgets | “How do we push sleep current from 45 µA down to 2 µA before winter drains the cell?” |
 | **02 · Biodiversity & Edge ML**<br>Emerald `#00A859` | Bioacoustics, spectrograms, `INT8` quantization, autonomous field nodes | “Does the audio model run directly on Cortex-M — and what happens in wind and rain?” |
 | **03 · Agentic AI & Workflows**<br>Cobalt `#0077E6` | Iterative agent loops, hardware-in-the-loop testing, multi-model reviews | “What survived four failed agent setups — and how the loop verifies real measurements.” |
 
@@ -46,95 +46,100 @@ At TRMK, untested AI promises and green CI checkmarks without a measurement don'
 
 ---
 
-## 4. Design System & Anti-Slop Architecture
+## 4. Design System: Positive Composition
 
-### A. Closed 3-Signal Color System (STRICT)
-- **Ratio:** 90% neutral (`#F7F6F2`, `#FFFFFF`, `#22182C`), max 10% signal color, max 1 primary pillar color per module/section.
-- **Marigold Contrast Rule (STRICT):** NEVER use `#FFB703` as text or a `1px` line on light surfaces (`#F7F6F2`/`#FFFFFF`). Always use `hardware_power_text: #9E6B00` for light-surface text labels. Reserve `#FFB703` for fills, bars, nodes, or dark-surface callouts.
-- **Dark Surface Contrast Rule (`#22182C`):** Never reuse light-surface `ink.secondary` (`#554A61`) or `surface.hairline` on `#22182C`. Use `ink.inverted_secondary` (`rgba(247, 246, 242, 0.68)`), `surface.inverted_hairline` (`rgba(247, 246, 242, 0.16)`), and `signal.agentic_ai_inverted` (`#4DA6FF`) for small Cobalt telemetry labels on dark backgrounds.
-- **Only Allowed Gradient:** `linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%)` — reserved strictly for spectrograms, telemetry plots, brand marks, and `2px–3px` accent rules.
+The old guide was a list of "NO"s. Agents satisfied it by deleting borders while keeping the same card-shaped layout. This version states what to build. Prohibitions are reduced to a short list in 4F.
+
+### A. Ink System (one ink per artifact)
+- **Every artifact gets exactly ONE pillar ink + aubergine on canvas.** Marigold, Emerald or Cobalt, never two at once. Overprint with `mix-blend-mode: multiply` and, where it fits, a 1-3px registration offset.
+- **Fixed color jobs:** Marigold = *measurement* (current, thermal, mass). Emerald = *field / biology / status*. Cobalt = *signal path / agent*. A color is never decoration.
+- **Warm neutrals (cozy, never clinical):** canvas `#F3EEE4` (bone paper), ink `#2A1F2D`, secondary `#6B5F5A` (warm graphite), inverted text `#EFE6D6`. Dark plates use `#2A1F2D` (soot, not black).
+- **Clay `#B5653A` (`#E0976A` on dark)** is the fourth, *paper-only* tone: handwritten notes, underlines, strike-throughs, stamps. It is never data and does not count as an ink.
+- **Marigold on light:** never as text or a 1px line. Text uses `#8A5D00`; `#FFB703` only as fills, bars, nodes, or on dark.
+- **Dark plate contrast:** use `rgba(239,230,214,0.68)` secondary text, `rgba(239,230,214,0.16)` hairlines, `#4DA6FF` for small Cobalt labels.
+- **The spectrum gradient** (`#FFB703 -> #00A859 -> #0077E6`) is only allowed as a 2-3px rule and as a real spectrogram scale. Never as a fill, border, sticker body, or text.
+
+### A2. Paper & Hand (required on every artifact)
+- **Grain is required, flat fills are not allowed.** Overlay SVG `feTurbulence` (`baseFrequency .8`, 3 octaves): `multiply` at 30% on light, `screen` at 10% on dark.
+- **One human hand per artifact:** exactly one handwritten-feeling note in `Newsreader` italic (28-38px), clay-colored, rotated -3 deg, with a hand-drawn arrow or underline (`feDisplacementMap` scale 3). Examples: "ouch.", "this is the whole trick", "measured, not assumed."
+- **Print imperfection:** silkscreen strokes get 1-2px displacement jitter; stickers get a white vinyl edge and, once per sheet, a peeled corner.
+- **Caps are rationed:** monospace caps only for measured values, pin and net names (max 6 per artifact). Headers, captions and footers are sentence case Plex Sans. "Iteration 1", not `ITER_01`.
+- **No interaction copy on static exports** ("HOVER TO SCRUB", "DRAG TO ORBIT").
 
 ### B. Typography
-- **Display / Headlines:** `'Sora', system-ui, sans-serif` (`800`, `letter-spacing: -0.03em`)
-- **Body:** `'IBM Plex Sans', system-ui, sans-serif`
-- **Code / Telemetry / Labels:** `'Fira Code', ui-monospace, monospace` (with ligatures `->`, `!=`, `>=`)
+- **Display:** `Sora 800`, `-0.03em`. **Body:** `IBM Plex Sans`. **Labels / numbers:** `Fira Code` (tabular figures, ligatures).
+- **Required editorial accent:** the one handwritten note per artifact is set in `Newsreader` italic (see A2). Never for UI.
+- **Scale contrast 10:1.** The largest type on a page is at least 10x the smallest. Hierarchy comes from size, not from boxes.
+- **Crop it.** One display element may bleed off an edge, set as an image-like mass.
 
-### C. Anti-Boring & Layout Rules (Web, Guide, Previews)
-- **Domain Metaphor over SaaS Template:** Design like a precision instrument, field manual, or PCB silkscreen — never a generic SaaS landing page.
-- **Proof-of-Work UI:** Replace static feature lists with small functional interactions (live calculator, state toggle, real trace) rather than decorative motion.
-- **NO 3-column SaaS feature cards under the hero.** Use asymmetric editorial grids (`1fr / 2fr` or `5 / 7`), clear section markers (`§ 01`, `01 //`), `1px` hairlines, and generous negative space.
-- **NO box-in-box nesting and NO bordered pill badges.** Max 1 border level (`0px–4px`); when in doubt, drop borders and use bare `Fira Code` labels with a `6px` signal square.
-- **Typographic Anchors over KPI Boxes:** Set real numbers (`2.03 µA`, `103 °C`, `38 KB`) large and free (`64px+`) directly on the canvas.
-- **Contrast Rhythm:** Alternate open light editorial (`#F7F6F2`), full-width dark instrument sections (`#22182C`), and real full-bleed photography.
-- **Dot Grid (optional, subtle):** `radial-gradient(rgba(34, 24, 44, 0.14) 1px, transparent 1px)` at `24px 24px`.
+### C. Composition Rules (what TO do)
+1. **One dominant element.** One headline, number, trace, or plate fills the view. Everything else is subordinate.
+2. **Structure with rules, not containers.** Use 1px hairlines, a visible module grid, and whitespace. Content is never wrapped in a surface that differs from its background.
+3. **Plates, not cards.** Every figure is a plate: `FIG. 3.2` number, leader lines to named parts, a caption with units, and a margin column (`1fr / 3fr`) for metadata, footnotes and running heads.
+4. **Annotate with real numbers.** Captions carry measured values, timestamps, coordinates, component designators. If a label could be removed without losing information, remove it.
+5. **Asymmetry on a named grid.** Anchor to one edge, leave the opposite side empty. Break the grid exactly once per layout with one off-axis element.
+6. **No equal-weight N-up rows.** Three or four same-size items side by side are cards without borders. Set one value large and the others as inline text or a single mono readout line.
+7. **Data is the image.** Spectrograms, PPK2 traces, logic-analyzer captures, dithered or halftoned from real recordings, are the illustration. Mirror what exists; do not invent landscapes.
 
-### D. TRMK Anti-Slop Rules (STRICT)
-- **NO** purple/pink/cyan neon gradients, glow effects, or glassmorphism.
-- **NO** rounded SaaS cards (`rounded-xl` / `rounded-2xl` / `18px`), **NO** bordered pill badges, **NO** drop shadows (`shadow-lg`).
-- **NO** stock or AI-generated placeholder photos masquerading as real hardware/field work — use flat `#22182C` or clean instrument graphics until your own real photograph drops in.
-- **NO** standard emojis as UI icons (use `1.5px` stroke icons, typographic marks `→`, `●`, `×`, registration marks `+`, or BGA nodes).
-- **NO** AI buzzword clichés (“Elevate”, “Unleash”, “Revolutionize”, “Seamless”, “Next-Gen”, “Vibe-Coding”).
+### D. Motif Library (pick one per artifact, ration it)
+- **PCB silkscreen:** reference designators (`U1`, `TP4`, `R12`), net names (`VBAT`, `SLEEP_UA`), pin-1 dot, fiducials, revision marks (`REV C`), 45 degree mitered traces. Marigold silkscreen on aubergine is the signature plate.
+- **Field-notebook plate:** hairline frame ticks, figure numbers, leader lines, margin notes, inline sparklines.
+- **Single-ink print:** one ink, overprint, slight misregistration, halftone or dither texture from real data.
+- **Thermal-paper / label-tape:** narrow `Fira Code` strip with a real readout, used where a container would otherwise appear.
 
-### E. Semantic Design Tokens
+### E. Photography
+- Only your own photos. Hard crops, duotone (aubergine + one ink), a caption with the measurement. Where no photo exists, use a flat `#2A1F2D` plate or a data image. No stock or generated photos.
+
+### F. Short Reject List
+- Rounded containers (>4px radius), drop shadows, glow, glassmorphism, bordered pill badges, emoji as icons.
+- Rainbow or multi-ink fills; pink, purple or cyan.
+- Buzzwords ("Elevate", "Unleash", "Seamless", "Next-Gen", "Vibe-Coding").
+
+### G. Slop Test (run before shipping)
+0. Does it feel printed and handled (grain, warm paper, one hand-written note)? If it looks like a screen, rebuild.
+1. Remove all lines and backgrounds. Does the layout still read as tiles? If yes, rebuild it.
+2. Count the inks. More than one pillar color: rebuild.
+3. Point to the one dominant element. If you cannot, rebuild.
+4. Is there a figure number or a real measured value on every plate? If not, add it.
+5. Is anything symmetric only because the template was? Offset it.
+
+### H. Semantic Design Tokens
 
 ```json
 {
-  "surface": {
-    "canvas": "#F7F6F2",
-    "paper": "#FFFFFF",
-    "inverted": "#22182C",
-    "hairline": "rgba(34, 24, 44, 0.14)",
-    "inverted_hairline": "rgba(247, 246, 242, 0.16)"
-  },
-  "ink": {
-    "primary": "#22182C",
-    "secondary": "#554A61",
-    "inverted": "#F7F6F2",
-    "inverted_secondary": "rgba(247, 246, 242, 0.68)"
-  },
-  "signal": {
-    "hardware_power": "#FFB703",
-    "hardware_power_text": "#9E6B00",
-    "biodiversity_field": "#00A859",
-    "agentic_ai": "#0077E6",
-    "agentic_ai_inverted": "#4DA6FF"
-  },
-  "gradient": {
-    "signal_spectrum": "linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%)"
-  },
-  "typography": {
-    "display": "'Sora', system-ui, sans-serif",
-    "body": "'IBM Plex Sans', system-ui, sans-serif",
-    "mono": "'Fira Code', ui-monospace, monospace"
-  },
-  "geometry": {
-    "radius_container": "2px",
-    "border_width": "1px",
-    "grid_dot_spacing": "24px"
-  },
-  "motion": {
-    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
-    "duration_ui": "220ms",
-    "duration_trace": "1200ms"
-  }
+  "surface": { "canvas": "#F3EEE4", "inverted": "#2A1F2D",
+    "hairline": "rgba(42, 31, 45, 0.14)", "inverted_hairline": "rgba(239, 230, 214, 0.16)" },
+  "ink": { "primary": "#2A1F2D", "secondary": "#6B5F5A",
+    "inverted": "#EFE6D6", "inverted_secondary": "rgba(239, 230, 214, 0.68)" },
+  "paper_tone": { "clay": "#B5653A", "clay_inverted": "#E0976A", "usage": "handwriting, underlines, strike-throughs only" },
+  "grain": { "light": "multiply 30%", "dark": "screen 10%", "filter": "feTurbulence 0.8 / 3 octaves" },
+  "signal": { "measure": "#FFB703", "measure_text": "#8A5D00",
+    "field": "#00A859", "agent": "#0077E6", "agent_text": "#0063C2", "agent_inverted": "#4DA6FF" },
+  "rule": { "spectrum": "linear-gradient(90deg, #FFB703 0%, #00A859 50%, #0077E6 100%)",
+    "usage": "2-3px rules and real spectrogram scales only" },
+  "type": { "display": "'Sora', system-ui, sans-serif", "body": "'IBM Plex Sans', system-ui, sans-serif",
+    "mono": "'Fira Code', ui-monospace, monospace", "accent_serif": "'Newsreader', Georgia, serif (italic, handwritten notes)",
+    "scale_ratio": "10:1 largest to smallest" },
+  "geometry": { "radius": "0-2px", "hairline": "1px", "module": "24px", "margin_column": "1fr / 3fr" },
+  "motion": { "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "ui": "220ms", "trace": "1200ms",
+    "rule": "motion is data: scrub, trace draw-in, time axis. No decorative motion." }
 }
 ```
 
 ---
 
-## 5. S+ No-Card Keynote Architecture (`presentation/`)
+## 5. Keynote Architecture (`presentation/`)
 
-- **STRICT NO-CARD POLICY:** No white boxes, no KPI cards, no bordered bullet lists. Max 1 core idea (≤ 25 words body copy) per slide.
-- **Contrast Rhythm:** Never more than 2 light slides in a row. Alternate full-bleed real photo, light editorial (`#F7F6F2`), and dark instrument (`#22182C`).
-- **Motion = Signal Flow:** Strictly use `cubic-bezier(0.22, 1, 0.36, 1)` (`220ms` UI/state transitions, `1200ms` SVG trace draw-in). Never use `ease-in-out`, spring, or bounce curves.
-- **5 Slide Archetypes:**
-  1. **Full-Bleed Reality** — Edge-to-edge real photo + directional scrim + free `Sora 800` headline + minimal `Fira Code` HUD.
-  2. **Monumental Metric** — Giant number (`200–250px`, state change `103 °C -> 38 °C`) + asymmetric editorial context column.
-  3. **Live Scope / Real Trace** — Dark `#22182C` PPK2 log-scale instrument with real graticule, cursors (`Δt`), and data-anchored callouts.
-  4. **Animated System Trace** — Open 45°-mitered PCB silkscreen SVG (`U1..U4`) with `<animateMotion>` pulses + bare step-by-step agent log.
-  5. **Hard Split (50 / 50)** — 50% edge-to-edge real photo + 50% calm `#F7F6F2` editorial space.
-
----
+- **Plates, not cards.** No boxes, no equal-weight stat rows. One idea per slide (<= 25 words).
+- **One ink per slide.** The slide's pillar color is the only chromatic color on it.
+- **Contrast rhythm:** never more than 2 light slides in a row; a deck must visibly alternate light editorial, dark plate and (when available) own photo.
+- **Motion = signal flow:** `cubic-bezier(0.22, 1, 0.36, 1)`, `220ms` UI, `1200ms` trace draw-in. No ease-in-out, spring or bounce.
+- **5 archetypes:**
+  1. **Cover**: free `Sora 800` headline plus one labelled data plate (spectrogram or board), a `Fig.` caption and one handwritten note.
+  2. **Monumental Metric**: giant number (`200-250px`, e.g. `103 °C -> 70 °C`) beside a real board plate, with the assumptions written under it.
+  3. **Live Scope / Real Trace**: dark PPK2 plate, graticule, `Δt` cursors; readouts as one mono line, not a row of tiles.
+  4. **Silkscreen System Trace**: mitered PCB silkscreen SVG with designators and net names, plus bare agent log.
+  5. **Asymmetric Split (~62 / 38)**: data plate + calm canvas with a single thesis.
 
 ## 6. Photo & Thumbnail Formula
 
@@ -149,9 +154,18 @@ Keep the bottom-right `260×84px` clear on YouTube thumbnails for the duration b
 - **[Branching K Wordmark](trmk-brand-kit/trmk-wordmark-branching-k.svg)** — Header, cover mastheads, banners, and slide footers (wide horizontal lockup; never squeeze into tiny square slots).
 - **[BGA-to-Spectrogram Emblem](trmk-brand-kit/trmk-bga-spectrogram-emblem.svg)** — Hero panels, closing slides, and stickers.
 - **[Chip-Waveform Icon](trmk-brand-kit/trmk-chip-waveform-icon.svg)** — Favicon, social avatars, and compact corner bugs.
+- **[Silkscreen Plate](trmk-brand-kit/trmk-silkscreen-plate.svg)** — Banner/hero plate: U1 + test points, marigold on aubergine.
 
 ### Reusable Templates
-- `banners/` — Social masthead templates (LinkedIn, X/Twitter)
+- `banners/` — Social masthead templates (LinkedIn, X/Twitter), silkscreen plate
 - `thumbnails/` — YouTube thumbnail template
-- `stickers/` — Sticker SVGs & print sheets
-- `presentation/` — S+ No-Card slide deck template ([details](presentation/README.md))
+- `stickers/` — One-ink sticker SVGs + sheet
+- `presentation/` — Plate-based slide deck template ([details](presentation/README.md))
+
+---
+
+## 8. Data Honesty (required)
+- Every number on an artifact is either **measured**, **modeled from a cited datasheet value**, or **labelled illustrative/synthetic**. Never leave it ambiguous.
+- Hardware facts come from the real project (e.g. crabby A3: ESP32-S3, 65 x 55 mm, 6 layers, U5 TPS61288 boost, no LDO). Check `presentation/board/NOTES.md` before claiming anything about it.
+- Placeholder coordinates, node names and sleep currents must not sit next to a real board or photo.
+- **Contrast:** text tokens on canvas are `#8A5D00` (marigold text), `#0063C2` (cobalt text). Clay is for large handwritten notes only.
